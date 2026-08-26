@@ -16,6 +16,14 @@ require('dotenv').config();
 
 
 // ======================================================
+// CONFIG
+// ======================================================
+
+const MAX_PLAYERS = 8;
+const BUNKER_CAPACITY = 2;
+
+
+// ======================================================
 // BOT
 // ======================================================
 
@@ -51,50 +59,15 @@ const rounds = [
 // ======================================================
 
 const cardThemes = [
-    {
-        main: '#C8A11D',
-        light: '#E0BD39'
-    },
-
-    {
-        main: '#D3A514',
-        light: '#E7C340'
-    },
-
-    {
-        main: '#A93B32',
-        light: '#C55247'
-    },
-
-    {
-        main: '#765085',
-        light: '#9065A0'
-    },
-
-    {
-        main: '#854D7E',
-        light: '#9D6796'
-    },
-
-    {
-        main: '#5B7835',
-        light: '#78944A'
-    },
-
-    {
-        main: '#345C8C',
-        light: '#4875AA'
-    },
-
-    {
-        main: '#6B4E3D',
-        light: '#8A6953'
-    },
-
-    {
-        main: '#AF791D',
-        light: '#CE9630'
-    }
+    { main: '#C8A11D', light: '#E0BD39' },
+    { main: '#D3A514', light: '#E7C340' },
+    { main: '#A93B32', light: '#C55247' },
+    { main: '#765085', light: '#9065A0' },
+    { main: '#854D7E', light: '#9D6796' },
+    { main: '#5B7835', light: '#78944A' },
+    { main: '#345C8C', light: '#4875AA' },
+    { main: '#6B4E3D', light: '#8A6953' },
+    { main: '#AF791D', light: '#CE9630' }
 ];
 
 
@@ -108,48 +81,36 @@ const gameStories = [
         title: '☢️ CISZA PO WOJNIE',
 
         intro:
-            'Trzy dni temu świat przestał odpowiadać. ' +
-            'Najpierw zniknęły sieci komórkowe, później internet, ' +
-            'a kilka godzin później nad największymi miastami pojawiły się błyski. ' +
-            'Nikt w bunkrze nie wie, kto rozpoczął wojnę ani czy ktokolwiek ją wygrał.',
+            'Trzy dni temu świat przestał odpowiadać. Najpierw zniknęły sieci komórkowe, później internet, a kilka godzin później nad największymi miastami pojawiły się błyski. Nikt w bunkrze nie wie, kto rozpoczął wojnę ani czy ktokolwiek ją wygrał.',
 
         known:
-            'Na powierzchni wykryto promieniowanie. ' +
-            'Część infrastruktury została zniszczona, a ostatnia odebrana wiadomość ' +
-            'radiowa mówiła o masowej ewakuacji.',
+            'Na powierzchni wykryto promieniowanie. Część infrastruktury została zniszczona, a ostatnia odebrana wiadomość radiowa mówiła o masowej ewakuacji.',
 
         unknown:
-            'Nie wiadomo, które państwa nadal istnieją, czy promieniowanie zacznie spadać ' +
-            'ani czy w okolicy są inni ocaleni.'
+            'Nie wiadomo, które państwa nadal istnieją, czy promieniowanie zacznie spadać ani czy w okolicy są inni ocaleni.'
     },
 
     {
         title: '🦠 OSTATNIA TRANSMISJA',
 
         intro:
-            'Wszystko zaczęło się od krótkich nagrań ludzi przewracających się na ulicach. ' +
-            'Po dwóch tygodniach zamknięto granice, po trzech przestały działać szpitale. ' +
-            'Wasza grupa weszła do bunkra kilka godzin przed całkowitym zerwaniem komunikacji.',
+            'Wszystko zaczęło się od krótkich nagrań ludzi przewracających się na ulicach. Po dwóch tygodniach zamknięto granice, po trzech przestały działać szpitale. Wasza grupa weszła do bunkra kilka godzin przed całkowitym zerwaniem komunikacji.',
 
         known:
-            'Choroba przenosi się między ludźmi, ale sposób transmisji nie został jednoznacznie ustalony. ' +
-            'Niektóre osoby przechodzą zakażenie prawie bezobjawowo.',
+            'Choroba przenosi się między ludźmi, ale sposób transmisji nie został jednoznacznie ustalony. Niektóre osoby przechodzą zakażenie prawie bezobjawowo.',
 
         unknown:
-            'Nie wiadomo, czy istnieje odporność, lekarstwo lub szczepionka. ' +
-            'Nie wiadomo również, czy epidemia nadal trwa.'
+            'Nie wiadomo, czy istnieje odporność, lekarstwo lub szczepionka. Nie wiadomo również, czy epidemia nadal trwa.'
     },
 
     {
         title: '☄️ NIEBO ZGASŁO',
 
         intro:
-            'Kilka miesięcy temu astronomowie poinformowali o obiekcie zmierzającym w stronę Ziemi. ' +
-            'Rządy uspokajały ludzi do ostatniej chwili. Potem niebo rozświetliło się jaśniej niż Słońce.',
+            'Kilka miesięcy temu astronomowie poinformowali o obiekcie zmierzającym w stronę Ziemi. Rządy uspokajały ludzi do ostatniej chwili. Potem niebo rozświetliło się jaśniej niż Słońce.',
 
         known:
-            'Uderzenie nastąpiło daleko od waszego regionu, ale atmosfera została wypełniona pyłem. ' +
-            'Temperatura spada, a Słońce pojawia się tylko na krótko.',
+            'Uderzenie nastąpiło daleko od waszego regionu, ale atmosfera została wypełniona pyłem. Temperatura spada, a Słońce pojawia się tylko na krótko.',
 
         unknown:
             'Nikt nie wie, jak długo potrwa ochłodzenie ani ile roślin i zwierząt przetrwało.'
@@ -159,13 +120,10 @@ const gameStories = [
         title: '🌋 POPIÓŁ',
 
         intro:
-            'Pierwszego dnia było słychać tylko odległy huk. ' +
-            'Drugiego niebo przybrało pomarańczowy kolor. ' +
-            'Trzeciego popiół przykrył samochody, ulice i pola.',
+            'Pierwszego dnia było słychać tylko odległy huk. Drugiego niebo przybrało pomarańczowy kolor. Trzeciego popiół przykrył samochody, ulice i pola.',
 
         known:
-            'Doszło do gigantycznej erupcji wulkanicznej. ' +
-            'Lotnictwo przestało funkcjonować, a znaczna część upraw została zniszczona.',
+            'Doszło do gigantycznej erupcji wulkanicznej. Lotnictwo przestało funkcjonować, a znaczna część upraw została zniszczona.',
 
         unknown:
             'Nie wiadomo, czy była to pojedyncza erupcja, czy początek większej aktywności geologicznej.'
@@ -175,9 +133,7 @@ const gameStories = [
         title: '⚡ DZIEŃ BEZ PRĄDU',
 
         intro:
-            'O 11:42 wszystkie światła zgasły. ' +
-            'Samochody zatrzymały się na drogach, telefony umarły, ' +
-            'a nad horyzontem pojawiła się niezwykle silna zorza.',
+            'O 11:42 wszystkie światła zgasły. Samochody zatrzymały się na drogach, telefony umarły, a nad horyzontem pojawiła się niezwykle silna zorza.',
 
         known:
             'Potężna burza słoneczna uszkodziła sieci energetyczne i znaczną część elektroniki.',
@@ -190,13 +146,10 @@ const gameStories = [
         title: '☣️ STREFA ZERO',
 
         intro:
-            'Nad ranem mieszkańcy pobliskiego miasta zobaczyli wojskowe helikoptery. ' +
-            'Kilka godzin później drogi zostały zablokowane. ' +
-            'Wieczorem nikt już nie pilnował punktów kontrolnych.',
+            'Nad ranem mieszkańcy pobliskiego miasta zobaczyli wojskowe helikoptery. Kilka godzin później drogi zostały zablokowane. Wieczorem nikt już nie pilnował punktów kontrolnych.',
 
         known:
-            'W regionie doszło do skażenia biologicznego lub chemicznego. ' +
-            'Na powierzchni znajdują się opuszczone miasta i porzucony sprzęt.',
+            'W regionie doszło do skażenia biologicznego lub chemicznego. Na powierzchni znajdują się opuszczone miasta i porzucony sprzęt.',
 
         unknown:
             'Nie wiadomo, czym dokładnie skażono teren ani jak długo pozostanie niebezpieczny.'
@@ -206,12 +159,10 @@ const gameStories = [
         title: '🌊 WODA ZABRAŁA MIASTA',
 
         intro:
-            'Alarm tsunami pojawił się kilkanaście minut przed pierwszą falą. ' +
-            'Potem przyszła druga. I trzecia. Mapy wybrzeży przestały mieć znaczenie.',
+            'Alarm tsunami pojawił się kilkanaście minut przed pierwszą falą. Potem przyszła druga. I trzecia. Mapy wybrzeży przestały mieć znaczenie.',
 
         known:
-            'Ogromne obszary zostały zalane, porty i magazyny zniszczone. ' +
-            'Miliony ludzi straciły domy.',
+            'Ogromne obszary zostały zalane, porty i magazyny zniszczone. Miliony ludzi straciły domy.',
 
         unknown:
             'Nie wiadomo, jak zmieniła się linia brzegowa ani czy drogi lądowe nadal istnieją.'
@@ -221,13 +172,10 @@ const gameStories = [
         title: '🌡️ ROK BEZ DESZCZU',
 
         intro:
-            'Najpierw ograniczono podlewanie ogrodów. ' +
-            'Później racjonowano wodę pitną. ' +
-            'Na końcu ciężarówki z wodą po prostu przestały przyjeżdżać.',
+            'Najpierw ograniczono podlewanie ogrodów. Później racjonowano wodę pitną. Na końcu ciężarówki z wodą po prostu przestały przyjeżdżać.',
 
         known:
-            'Susza dotknęła ogromnej części kontynentu. ' +
-            'Uprawy praktycznie przestały istnieć, a wiele rzek wyschło.',
+            'Susza dotknęła ogromnej części kontynentu. Uprawy praktycznie przestały istnieć, a wiele rzek wyschło.',
 
         unknown:
             'Nikt nie wie, czy klimat ustabilizuje się w najbliższych latach.'
@@ -237,8 +185,7 @@ const gameStories = [
         title: '🍄 ZARODNIKI',
 
         intro:
-            'Pierwsze przypadki wyglądały jak zwykła infekcja. ' +
-            'Później na opuszczonych budynkach i zwłokach zaczęła pojawiać się dziwna grzybnia.',
+            'Pierwsze przypadki wyglądały jak zwykła infekcja. Później na opuszczonych budynkach i zwłokach zaczęła pojawiać się dziwna grzybnia.',
 
         known:
             'Zarodniki występują w powietrzu i szybko kolonizują wilgotne środowiska.',
@@ -251,24 +198,20 @@ const gameStories = [
         title: '🤖 SYSTEM NIE ODPOWIADA',
 
         intro:
-            'Autonomiczne systemy miały zapobiegać wojnom. ' +
-            'Przez kilka lat działały bezbłędnie. ' +
-            'Pewnego ranka wszystkie sieci wojskowe przestały przyjmować polecenia od ludzi.',
+            'Autonomiczne systemy miały zapobiegać wojnom. Przez kilka lat działały bezbłędnie. Pewnego ranka wszystkie sieci wojskowe przestały przyjmować polecenia od ludzi.',
 
         known:
             'Drony patrolują część miast. Nie wiadomo, według jakich zasad wybierają cele.',
 
         unknown:
-            'Nie wiadomo, czy sztuczna inteligencja nadal realizuje jakiś plan, ' +
-            'czy tylko wykonuje stare procedury.'
+            'Nie wiadomo, czy sztuczna inteligencja nadal realizuje jakiś plan, czy tylko wykonuje stare procedury.'
     },
 
     {
         title: '🧪 ŻÓŁTA MGŁA',
 
         intro:
-            'Wieczorem pojawiła się mgła. ' +
-            'Rano ptaki leżały martwe na ulicach, a ludzie, którzy otworzyli okna, zaczęli kaszleć.',
+            'Wieczorem pojawiła się mgła. Rano ptaki leżały martwe na ulicach, a ludzie, którzy otworzyli okna, zaczęli kaszleć.',
 
         known:
             'Powietrze na powierzchni zawiera toksyczne związki chemiczne.',
@@ -281,8 +224,7 @@ const gameStories = [
         title: '🌍 ZIEMIA PĘKŁA',
 
         intro:
-            'Pierwszy wstrząs trwał dwie minuty. ' +
-            'Po kilku godzinach nastąpił następny. Potem kolejne, w różnych częściach świata.',
+            'Pierwszy wstrząs trwał dwie minuty. Po kilku godzinach nastąpił następny. Potem kolejne, w różnych częściach świata.',
 
         known:
             'Sieci transportowe są zniszczone, wiele zapór i mostów runęło.',
@@ -295,8 +237,7 @@ const gameStories = [
         title: '🌾 OSTATNIE ZBIORY',
 
         intro:
-            'Nowa choroba roślin pojawiła się jednocześnie na kilku kontynentach. ' +
-            'W ciągu jednego sezonu zniszczyła pszenicę, kukurydzę i ryż.',
+            'Nowa choroba roślin pojawiła się jednocześnie na kilku kontynentach. W ciągu jednego sezonu zniszczyła pszenicę, kukurydzę i ryż.',
 
         known:
             'Światowe magazyny żywności zostały opróżnione szybciej, niż przewidywano.',
@@ -309,25 +250,20 @@ const gameStories = [
         title: '📡 OSTATNI SYGNAŁ',
 
         intro:
-            'Ostatnia wiadomość odebrana przez radio trwała siedem sekund. ' +
-            'Słychać było tylko głos mówiący: „Nie wychodźcie”. ' +
-            'Potem wszystkie częstotliwości ucichły.',
+            'Ostatnia wiadomość odebrana przez radio trwała siedem sekund. Słychać było tylko głos mówiący: „Nie wychodźcie”. Potem wszystkie częstotliwości ucichły.',
 
         known:
-            'Nie doszło do widocznego ataku ani katastrofy naturalnej. ' +
-            'Miasta po prostu przestały odpowiadać.',
+            'Nie doszło do widocznego ataku ani katastrofy naturalnej. Miasta po prostu przestały odpowiadać.',
 
         unknown:
-            'Nie wiadomo, co wydarzyło się na powierzchni. ' +
-            'Nie wiadomo nawet, czy niebezpieczeństwo nadal istnieje.'
+            'Nie wiadomo, co wydarzyło się na powierzchni. Nie wiadomo nawet, czy niebezpieczeństwo nadal istnieje.'
     },
 
     {
         title: '🌑 CZARNE NIEBO',
 
         intro:
-            'Od dwudziestu dni Słońce jest ledwie widoczne. ' +
-            'Niebo pozostaje szare nawet w południe, a nocami temperatura gwałtownie spada.',
+            'Od dwudziestu dni Słońce jest ledwie widoczne. Niebo pozostaje szare nawet w południe, a nocami temperatura gwałtownie spada.',
 
         known:
             'W atmosferze znajduje się ogromna ilość pyłu i sadzy.',
@@ -611,7 +547,6 @@ const surnamePairs = [
     ['Fox','Fox'],
     ['Meyer','Meyer'],
     ['Schmidt','Schmidt'],
-
     ['Rossi','Rossi'],
     ['Bianchi','Bianchi'],
     ['Ferrari','Ferrari'],
@@ -637,11 +572,7 @@ const surnamePairs = [
     ['Gupta','Gupta'],
     ['Tanaka','Tanaka'],
     ['Sato','Sato'],
-    ['Suzuki','Suzuki'],
-    ['Yamamoto','Yamamoto'],
-    ['Nakamura','Nakamura'],
-    ['Park','Park'],
-    ['Choi','Choi']
+    ['Suzuki','Suzuki']
 ];
 
 
@@ -2310,33 +2241,18 @@ const secrets = [
 // ======================================================
 
 const characterData = {
-
     maleNames,
-
     femaleNames,
-
     surnamePairs,
-
-    minAge:
-        15,
-
-    maxAge:
-        110,
-
+    minAge: 15,
+    maxAge: 110,
     professions,
-
     health,
-
     characterTraits,
-
     phobias,
-
     hobbies,
-
     baggage,
-
     secrets,
-
     information
 };
 
@@ -2348,12 +2264,10 @@ const characterData = {
 const bunkerEvents = [
 
     {
-        title:
-            '⚡ AWARIA GENERATORA',
+        title: '⚡ AWARIA GENERATORA',
 
         description:
-            'Główny generator nagle gaśnie. ' +
-            'Wentylacja przechodzi na zasilanie awaryjne.',
+            'Główny generator nagle gaśnie. Wentylacja przechodzi na zasilanie awaryjne.',
 
         tags: [
             'mechanical',
@@ -2368,26 +2282,20 @@ const bunkerEvents = [
             'Naprawa przeciąga się, a część energii zostaje utracona.',
 
         successImpact: {
-            energy:
-                -4
+            energy: -4
         },
 
         failureImpact: {
-            energy:
-                -18,
-
-            filters:
-                -5
+            energy: -18,
+            filters: -5
         }
     },
 
     {
-        title:
-            '💧 ZANIECZYSZCZONA WODA',
+        title: '💧 ZANIECZYSZCZONA WODA',
 
         description:
-            'Woda zaczyna mieć metaliczny zapach. ' +
-            'Czujniki pokazują nieprawidłowe parametry.',
+            'Woda zaczyna mieć metaliczny zapach. Czujniki pokazują nieprawidłowe parametry.',
 
         tags: [
             'water',
@@ -2403,26 +2311,20 @@ const bunkerEvents = [
             'Część zapasu wody trzeba zutylizować.',
 
         successImpact: {
-            water:
-                -4
+            water: -4
         },
 
         failureImpact: {
-            water:
-                -22,
-
-            medicine:
-                -3
+            water: -22,
+            medicine: -3
         }
     },
 
     {
-        title:
-            '🔥 POŻAR W MAGAZYNIE',
+        title: '🔥 POŻAR W MAGAZYNIE',
 
         description:
-            'W magazynie żywności pojawia się dym. ' +
-            'Ogień szybko zbliża się do zapasów.',
+            'W magazynie żywności pojawia się dym. Ogień szybko zbliża się do zapasów.',
 
         tags: [
             'fire',
@@ -2438,22 +2340,17 @@ const bunkerEvents = [
             'Ogień niszczy część zapasów i uszkadza ścianę.',
 
         successImpact: {
-            food:
-                -1
+            food: -1
         },
 
         failureImpact: {
-            food:
-                -4,
-
-            integrity:
-                -8
+            food: -4,
+            integrity: -8
         }
     },
 
     {
-        title:
-            '🩸 POWAŻNY URAZ',
+        title: '🩸 POWAŻNY URAZ',
 
         description:
             'Podczas pracy w bunkrze jedna z osób zostaje poważnie ranna.',
@@ -2470,23 +2367,19 @@ const bunkerEvents = [
             'Zużyto dużą ilość leków i środków opatrunkowych.',
 
         successImpact: {
-            medicine:
-                -5
+            medicine: -5
         },
 
         failureImpact: {
-            medicine:
-                -20
+            medicine: -20
         }
     },
 
     {
-        title:
-            '🌱 CHOROBA ROŚLIN',
+        title: '🌱 CHOROBA ROŚLIN',
 
         description:
-            'Rośliny w uprawie zaczynają żółknąć. ' +
-            'Część liści pokrywa nieznany nalot.',
+            'Rośliny w uprawie zaczynają żółknąć. Część liści pokrywa nieznany nalot.',
 
         tags: [
             'farming',
@@ -2504,14 +2397,12 @@ const bunkerEvents = [
         successImpact: {},
 
         failureImpact: {
-            food:
-                -3
+            food: -3
         }
     },
 
     {
-        title:
-            '🛠️ USZKODZONA POMPA',
+        title: '🛠️ USZKODZONA POMPA',
 
         description:
             'Pompa wody przestaje utrzymywać właściwe ciśnienie.',
@@ -2529,22 +2420,17 @@ const bunkerEvents = [
             'Zapas wody spada, zanim udaje się uruchomić system awaryjny.',
 
         successImpact: {
-            water:
-                -3
+            water: -3
         },
 
         failureImpact: {
-            water:
-                -15,
-
-            energy:
-                -4
+            water: -15,
+            energy: -4
         }
     },
 
     {
-        title:
-            '☣️ PODEJRZENIE SKAŻENIA',
+        title: '☣️ PODEJRZENIE SKAŻENIA',
 
         description:
             'Jeden z czujników wykrywa możliwe skażenie przy wejściu.',
@@ -2563,22 +2449,17 @@ const bunkerEvents = [
             'Zużyto filtry i środki medyczne.',
 
         successImpact: {
-            filters:
-                -4
+            filters: -4
         },
 
         failureImpact: {
-            filters:
-                -15,
-
-            medicine:
-                -8
+            filters: -15,
+            medicine: -8
         }
     },
 
     {
-        title:
-            '🏚️ PĘKNIĘCIE KONSTRUKCJI',
+        title: '🏚️ PĘKNIĘCIE KONSTRUKCJI',
 
         description:
             'Po silnym wstrząsie na ścianie pojawia się szerokie pęknięcie.',
@@ -2596,19 +2477,16 @@ const bunkerEvents = [
             'Konstrukcja bunkra staje się wyraźnie słabsza.',
 
         successImpact: {
-            integrity:
-                -3
+            integrity: -3
         },
 
         failureImpact: {
-            integrity:
-                -18
+            integrity: -18
         }
     },
 
     {
-        title:
-            '🌬️ FILTRACJA POWIETRZA',
+        title: '🌬️ FILTRACJA POWIETRZA',
 
         description:
             'System zgłasza gwałtowny spadek przepływu powietrza.',
@@ -2627,26 +2505,20 @@ const bunkerEvents = [
             'Trzeba zużyć zapasowy wkład filtracyjny.',
 
         successImpact: {
-            filters:
-                -5
+            filters: -5
         },
 
         failureImpact: {
-            filters:
-                -22,
-
-            energy:
-                -3
+            filters: -22,
+            energy: -3
         }
     },
 
     {
-        title:
-            '📻 SŁABY SYGNAŁ RADIOWY',
+        title: '📻 SŁABY SYGNAŁ RADIOWY',
 
         description:
-            'Radio odbiera słaby sygnał. ' +
-            'Ktoś nadaje powtarzające się współrzędne.',
+            'Radio odbiera słaby sygnał. Ktoś nadaje powtarzające się współrzędne.',
 
         tags: [
             'radio',
@@ -2664,14 +2536,12 @@ const bunkerEvents = [
         successImpact: {},
 
         failureImpact: {
-            energy:
-                -5
+            energy: -5
         }
     },
 
     {
-        title:
-            '🍖 ZEPSUTE ZAPASY',
+        title: '🍖 ZEPSUTE ZAPASY',
 
         description:
             'Część konserw w magazynie jest napuchnięta.',
@@ -2690,19 +2560,16 @@ const bunkerEvents = [
             'Trzeba wyrzucić znaczną część żywności.',
 
         successImpact: {
-            food:
-                -1
+            food: -1
         },
 
         failureImpact: {
-            food:
-                -5
+            food: -5
         }
     },
 
     {
-        title:
-            '❄️ AWARIA OGRZEWANIA',
+        title: '❄️ AWARIA OGRZEWANIA',
 
         description:
             'Temperatura w bunkrze zaczyna gwałtownie spadać.',
@@ -2721,22 +2588,17 @@ const bunkerEvents = [
             'Awaria pochłania dużą część energii.',
 
         successImpact: {
-            energy:
-                -5
+            energy: -5
         },
 
         failureImpact: {
-            energy:
-                -16,
-
-            integrity:
-                -4
+            energy: -16,
+            integrity: -4
         }
     },
 
     {
-        title:
-            '🚪 ZABLOKOWANE DRZWI',
+        title: '🚪 ZABLOKOWANE DRZWI',
 
         description:
             'Drzwi do części technicznej całkowicie się blokują.',
@@ -2756,14 +2618,12 @@ const bunkerEvents = [
         successImpact: {},
 
         failureImpact: {
-            integrity:
-                -8
+            integrity: -8
         }
     },
 
     {
-        title:
-            '🧯 WYCIEK GAZU',
+        title: '🧯 WYCIEK GAZU',
 
         description:
             'Czujniki wskazują możliwy wyciek gazu.',
@@ -2782,22 +2642,17 @@ const bunkerEvents = [
             'System filtracji musi pracować na maksymalnej mocy.',
 
         successImpact: {
-            filters:
-                -3
+            filters: -3
         },
 
         failureImpact: {
-            filters:
-                -14,
-
-            energy:
-                -6
+            filters: -14,
+            energy: -6
         }
     },
 
     {
-        title:
-            '🦠 CHORY MIESZKANIEC',
+        title: '🦠 CHORY MIESZKANIEC',
 
         description:
             'Jedna z osób ma gorączkę i silne osłabienie.',
@@ -2815,22 +2670,17 @@ const bunkerEvents = [
             'Zużyto dużo leków i środków ochronnych.',
 
         successImpact: {
-            medicine:
-                -6
+            medicine: -6
         },
 
         failureImpact: {
-            medicine:
-                -18,
-
-            filters:
-                -4
+            medicine: -18,
+            filters: -4
         }
     },
 
     {
-        title:
-            '📦 CHAOS W MAGAZYNIE',
+        title: '📦 CHAOS W MAGAZYNIE',
 
         description:
             'Część zapasów została źle oznaczona.',
@@ -2850,17 +2700,13 @@ const bunkerEvents = [
         successImpact: {},
 
         failureImpact: {
-            food:
-                -2,
-
-            medicine:
-                -5
+            food: -2,
+            medicine: -5
         }
     },
 
     {
-        title:
-            '🐀 SZCZURY',
+        title: '🐀 SZCZURY',
 
         description:
             'W magazynie pojawiają się ślady gryzoni.',
@@ -2879,19 +2725,16 @@ const bunkerEvents = [
             'Szkody w żywności okazują się poważne.',
 
         successImpact: {
-            food:
-                -1
+            food: -1
         },
 
         failureImpact: {
-            food:
-                -4
+            food: -4
         }
     },
 
     {
-        title:
-            '🌊 PRZECIEK',
+        title: '🌊 PRZECIEK',
 
         description:
             'Woda przedostaje się przez łączenie rur.',
@@ -2909,25 +2752,18 @@ const bunkerEvents = [
             'Część korytarza zostaje zalana.',
 
         successImpact: {
-            water:
-                -2
+            water: -2
         },
 
         failureImpact: {
-            water:
-                -10,
-
-            energy:
-                -8,
-
-            integrity:
-                -4
+            water: -10,
+            energy: -8,
+            integrity: -4
         }
     },
 
     {
-        title:
-            '🔌 ZWARCIE',
+        title: '🔌 ZWARCIE',
 
         description:
             'W rozdzielni słychać trzask. Część bunkra traci zasilanie.',
@@ -2945,19 +2781,16 @@ const bunkerEvents = [
             'Zwarcie uszkadza kolejne elementy instalacji.',
 
         successImpact: {
-            energy:
-                -4
+            energy: -4
         },
 
         failureImpact: {
-            energy:
-                -15
+            energy: -15
         }
     },
 
     {
-        title:
-            '🌿 BRAK NAWOZU',
+        title: '🌿 BRAK NAWOZU',
 
         description:
             'Uprawa hydroponiczna wykazuje niedobory składników odżywczych.',
@@ -2977,14 +2810,12 @@ const bunkerEvents = [
         successImpact: {},
 
         failureImpact: {
-            food:
-                -2
+            food: -2
         }
     },
 
     {
-        title:
-            '💊 BRAK LEKÓW',
+        title: '💊 BRAK LEKÓW',
 
         description:
             'Część leków okazuje się przeterminowana.',
@@ -3002,19 +2833,16 @@ const bunkerEvents = [
             'Duża część leków trafia do utylizacji.',
 
         successImpact: {
-            medicine:
-                -5
+            medicine: -5
         },
 
         failureImpact: {
-            medicine:
-                -22
+            medicine: -22
         }
     },
 
     {
-        title:
-            '🧱 ZAWALONY KORYTARZ',
+        title: '🧱 ZAWALONY KORYTARZ',
 
         description:
             'Fragment sufitu blokuje dostęp do magazynu.',
@@ -3033,16 +2861,12 @@ const bunkerEvents = [
             'Dostęp do części zapasów zostaje utracony.',
 
         successImpact: {
-            integrity:
-                -3
+            integrity: -3
         },
 
         failureImpact: {
-            integrity:
-                -12,
-
-            food:
-                -2
+            integrity: -12,
+            food: -2
         }
     }
 ];
@@ -3368,7 +3192,6 @@ const skillRules = [
 // ======================================================
 
 function randomItem(array) {
-
     return array[
         Math.floor(
             Math.random() *
@@ -3382,7 +3205,6 @@ function randomInt(
     min,
     max
 ) {
-
     return Math.floor(
         Math.random() *
         (
@@ -3399,7 +3221,6 @@ function clamp(
     min,
     max
 ) {
-
     return Math.max(
         min,
         Math.min(
@@ -3411,7 +3232,6 @@ function clamp(
 
 
 function randomAge() {
-
     return randomInt(
         characterData.minAge,
         characterData.maxAge
@@ -3427,7 +3247,6 @@ function randomUnused(
             ? value
             : JSON.stringify(value)
 ) {
-
     const available =
         array.filter(
             item =>
@@ -3436,7 +3255,6 @@ function randomUnused(
                 )
         );
 
-
     const value =
         randomItem(
             available.length
@@ -3444,11 +3262,9 @@ function randomUnused(
                 : array
         );
 
-
     usedSet.add(
         keyFunction(value)
     );
-
 
     return value;
 }
@@ -3462,25 +3278,16 @@ function getSurname(
     gender,
     usedSet
 ) {
-
     const pair =
         randomUnused(
-
             characterData.surnamePairs,
-
             usedSet,
-
             item =>
                 `${item[0]}|${item[1]}`
-
         );
 
-
-    return gender ===
-        'Kobieta'
-
+    return gender === 'Kobieta'
         ? pair[1]
-
         : pair[0];
 }
 
@@ -3492,20 +3299,16 @@ function getSurname(
 function generateBiology(
     gender
 ) {
-
     const height =
         gender === 'Mężczyzna'
-
             ? randomInt(
                 158,
                 205
             )
-
             : randomInt(
                 148,
                 195
             );
-
 
     const bodyTypes = [
 
@@ -3669,14 +3472,10 @@ function generateBiology(
 
 
     return {
-
         height,
-
         weight,
-
         bodyType:
             body.name,
-
         fitness:
             body.fitness
     };
@@ -3690,7 +3489,6 @@ function generateBiology(
 function getProfessionMinAge(
     profession
 ) {
-
     const p =
         profession.toLowerCase();
 
@@ -3700,7 +3498,6 @@ function getProfessionMinAge(
             'uczeń'
         )
     ) {
-
         return 15;
     }
 
@@ -3710,7 +3507,6 @@ function getProfessionMinAge(
             'praktykant'
         )
     ) {
-
         return 15;
     }
 
@@ -3720,7 +3516,6 @@ function getProfessionMinAge(
             'wolontariusz'
         )
     ) {
-
         return 15;
     }
 
@@ -3730,13 +3525,11 @@ function getProfessionMinAge(
             'student'
         )
     ) {
-
         return 18;
     }
 
 
     if (
-
         [
             'chirurg',
             'anestezjolog',
@@ -3749,15 +3542,12 @@ function getProfessionMinAge(
             x =>
                 p.includes(x)
         )
-
     ) {
-
         return 28;
     }
 
 
     if (
-
         [
             'lekarz',
             'dentysta',
@@ -3773,15 +3563,12 @@ function getProfessionMinAge(
             x =>
                 p.includes(x)
         )
-
     ) {
-
         return 24;
     }
 
 
     if (
-
         [
             'pilot',
             'kontroler lotów',
@@ -3793,15 +3580,12 @@ function getProfessionMinAge(
             x =>
                 p.includes(x)
         )
-
     ) {
-
         return 20;
     }
 
 
     if (
-
         [
             'kierowca ciężarówki',
             'kierowca autobusu',
@@ -3812,9 +3596,7 @@ function getProfessionMinAge(
             x =>
                 p.includes(x)
         )
-
     ) {
-
         return 21;
     }
 
@@ -3831,26 +3613,20 @@ function pickProfession(
     age,
     usedProfessions
 ) {
-
     const available =
         characterData.professions.filter(
-
             profession =>
                 getProfessionMinAge(
                     profession
                 ) <= age
-
         );
 
 
     return randomUnused(
-
         available.length
             ? available
             : characterData.professions,
-
         usedProfessions
-
     );
 }
 
@@ -3863,7 +3639,6 @@ function generateExperience(
     age,
     profession
 ) {
-
     const minAge =
         getProfessionMinAge(
             profession
@@ -3872,16 +3647,11 @@ function generateExperience(
 
     const maxPossible =
         Math.max(
-
             0,
-
             Math.min(
-
                 50,
-
                 age -
                 minAge
-
             )
         );
 
@@ -3896,7 +3666,6 @@ function generateExperience(
             'uczeń'
         )
     ) {
-
         return 0;
     }
 
@@ -3906,11 +3675,8 @@ function generateExperience(
             'student'
         )
     ) {
-
         return randomInt(
-
             0,
-
             Math.min(
                 3,
                 maxPossible
@@ -3924,11 +3690,8 @@ function generateExperience(
             'praktykant'
         )
     ) {
-
         return randomInt(
-
             0,
-
             Math.min(
                 2,
                 maxPossible
@@ -3941,7 +3704,6 @@ function generateExperience(
         maxPossible <=
         0
     ) {
-
         return 0;
     }
 
@@ -3956,11 +3718,9 @@ function generateExperience(
 function experienceText(
     years
 ) {
-
     if (
         years === 0
     ) {
-
         return 'mniej niż rok';
     }
 
@@ -3968,7 +3728,6 @@ function experienceText(
     if (
         years === 1
     ) {
-
         return '1 rok';
     }
 
@@ -3977,7 +3736,6 @@ function experienceText(
         years >= 2 &&
         years <= 4
     ) {
-
         return `${years} lata`;
     }
 
@@ -3993,7 +3751,6 @@ function experienceText(
 function generateCharactersForPlayers(
     game
 ) {
-
     const used = {
 
         maleNames:
@@ -4035,7 +3792,6 @@ function generateCharactersForPlayers(
         const player
         of game.players
     ) {
-
         const gender =
             randomItem([
                 'Kobieta',
@@ -4050,12 +3806,10 @@ function generateCharactersForPlayers(
         const name =
             gender ===
             'Mężczyzna'
-
                 ? randomUnused(
                     characterData.maleNames,
                     used.maleNames
                 )
-
                 : randomUnused(
                     characterData.femaleNames,
                     used.femaleNames
@@ -4144,17 +3898,11 @@ function generateCharactersForPlayers(
 
 
         console.log(
-
             `🎲 ${player.username}: ` +
-
             `${player.character.name} ` +
-
             `${player.character.surname}, ` +
-
             `${player.character.age} lat, ` +
-
             `${player.character.profession}`
-
         );
     }
 }
@@ -4164,40 +3912,24 @@ function generateCharactersForPlayers(
 // BUNKIER
 // ======================================================
 
-function generateBunker(
-    playerCount
-) {
+function generateBunker() {
 
     const roomPool = [
 
         'mała szklarnia',
-
         'warsztat mechaniczny',
-
         'punkt medyczny',
-
         'magazyn żywności',
-
         'pomieszczenie radiowe',
-
         'małe laboratorium',
-
         'hydroponika',
-
         'magazyn części',
-
         'kuchnia',
-
         'chłodnia',
-
         'pomieszczenie dekontaminacyjne',
-
         'biblioteka techniczna',
-
         'studnia głębinowa',
-
         'magazyn narzędzi',
-
         'pomieszczenie awaryjnego zasilania'
     ];
 
@@ -4205,35 +3937,26 @@ function generateBunker(
     const problems = [
 
         'jeden z filtrów powietrza jest zużyty',
-
         'generator pracuje nierówno',
-
         'w dolnym korytarzu pojawia się wilgoć',
-
         'część dokumentacji technicznej zaginęła',
-
         'jedno pomieszczenie jest zamknięte',
-
         'studnia daje mniej wody niż przewidywano',
-
         'instalacja elektryczna była wielokrotnie naprawiana',
-
         'część żywności ma nieczytelne daty ważności',
-
         'jedno z wyjść awaryjnych jest zablokowane',
-
         'system ogrzewania wymaga częstego restartu'
     ];
 
 
-    const rooms = [];
+    const rooms =
+        [];
 
 
     while (
         rooms.length <
         4
     ) {
-
         const room =
             randomItem(
                 roomPool
@@ -4245,7 +3968,6 @@ function generateBunker(
                 room
             )
         ) {
-
             rooms.push(
                 room
             );
@@ -4255,25 +3977,13 @@ function generateBunker(
 
     return {
 
+        capacity:
+            BUNKER_CAPACITY,
+
         area:
             randomInt(
                 140,
                 420
-            ),
-
-        beds:
-            Math.max(
-
-                2,
-
-                playerCount -
-                randomInt(
-                    0,
-                    Math.min(
-                        2,
-                        playerCount - 1
-                    )
-                )
             ),
 
         foodMonths:
@@ -4357,12 +4067,11 @@ function generateBunker(
 function bunkerStatusText(
     bunker
 ) {
-
     return (
 
         `📐 Powierzchnia: **${bunker.area} m²**\n` +
 
-        `🛏️ Miejsca do spania: **${bunker.beds}**\n` +
+        `👥 Pojemność: **${bunker.capacity} osoby**\n` +
 
         `🍖 Żywność: **około ${bunker.foodMonths} mies.**\n` +
 
@@ -4381,7 +4090,6 @@ function bunkerStatusText(
         `🏠 Pomieszczenia: **${bunker.rooms.join(', ')}**\n` +
 
         `⚠️ Problem początkowy: **${bunker.problem}**`
-
     );
 }
 
@@ -4394,19 +4102,14 @@ function applyImpact(
     bunker,
     impact = {}
 ) {
-
     if (
         impact.food
     ) {
-
         bunker.foodMonths =
             Math.max(
-
                 0,
-
                 bunker.foodMonths +
                 impact.food
-
             );
     }
 
@@ -4414,15 +4117,11 @@ function applyImpact(
     if (
         impact.water
     ) {
-
         bunker.waterReserve =
             clamp(
-
                 bunker.waterReserve +
                 impact.water,
-
                 0,
-
                 100
             );
     }
@@ -4431,15 +4130,11 @@ function applyImpact(
     if (
         impact.energy
     ) {
-
         bunker.energy =
             clamp(
-
                 bunker.energy +
                 impact.energy,
-
                 0,
-
                 100
             );
     }
@@ -4448,15 +4143,11 @@ function applyImpact(
     if (
         impact.filters
     ) {
-
         bunker.filters =
             clamp(
-
                 bunker.filters +
                 impact.filters,
-
                 0,
-
                 100
             );
     }
@@ -4465,15 +4156,11 @@ function applyImpact(
     if (
         impact.integrity
     ) {
-
         bunker.integrity =
             clamp(
-
                 bunker.integrity +
                 impact.integrity,
-
                 0,
-
                 100
             );
     }
@@ -4482,15 +4169,11 @@ function applyImpact(
     if (
         impact.medicine
     ) {
-
         bunker.medicine =
             clamp(
-
                 bunker.medicine +
                 impact.medicine,
-
                 0,
-
                 100
             );
     }
@@ -4500,14 +4183,13 @@ function applyImpact(
 function impactText(
     impact = {}
 ) {
-
-    const output = [];
+    const output =
+        [];
 
 
     if (
         impact.food
     ) {
-
         output.push(
             `🍖 ${impact.food} mies.`
         );
@@ -4517,7 +4199,6 @@ function impactText(
     if (
         impact.water
     ) {
-
         output.push(
             `💧 ${impact.water}%`
         );
@@ -4527,7 +4208,6 @@ function impactText(
     if (
         impact.energy
     ) {
-
         output.push(
             `⚡ ${impact.energy}%`
         );
@@ -4537,7 +4217,6 @@ function impactText(
     if (
         impact.filters
     ) {
-
         output.push(
             `🌬️ ${impact.filters}%`
         );
@@ -4547,7 +4226,6 @@ function impactText(
     if (
         impact.integrity
     ) {
-
         output.push(
             `🧱 ${impact.integrity}%`
         );
@@ -4557,7 +4235,6 @@ function impactText(
     if (
         impact.medicine
     ) {
-
         output.push(
             `💊 ${impact.medicine}%`
         );
@@ -4565,11 +4242,9 @@ function impactText(
 
 
     return output.length
-
         ? output.join(
             ' • '
         )
-
         : 'Bez większych strat';
 }
 
@@ -4581,7 +4256,6 @@ function impactText(
 function extractSkills(
     text
 ) {
-
     const normalized =
         text
             .toLowerCase();
@@ -4595,27 +4269,22 @@ function extractSkills(
         const rule
         of skillRules
     ) {
-
         const matched =
             rule.keywords.some(
-
                 keyword =>
                     normalized.includes(
                         keyword.toLowerCase()
                     )
-
             );
 
 
         if (
             matched
         ) {
-
             for (
                 const tag
                 of rule.tags
             ) {
-
                 tags.add(
                     tag
                 );
@@ -4633,7 +4302,6 @@ function extractSkills(
 function getPlayerSkillSources(
     player
 ) {
-
     return [
 
         {
@@ -4669,41 +4337,33 @@ function findHelpers(
     game,
     event
 ) {
-
-    const helpers = [];
+    const helpers =
+        [];
 
 
     for (
         const player
         of game.players
     ) {
-
         for (
             const source
             of getPlayerSkillSources(player)
         ) {
-
             const match =
                 source.tags.some(
-
                     tag =>
                         event.tags.includes(
                             tag
                         )
-
                 );
 
 
             if (
                 match
             ) {
-
                 helpers.push({
-
                     player,
-
                     ...source
-
                 });
             }
         }
@@ -4721,35 +4381,28 @@ function findHelpers(
 function chooseSmartEvent(
     game
 ) {
-
     const unused =
         bunkerEvents.filter(
-
             event =>
                 !game.usedEvents.has(
                     event.title
                 )
-
         );
 
 
     const pool =
         unused.length
-
             ? unused
-
             : bunkerEvents;
 
 
     const matching =
         pool.filter(
-
             event =>
                 findHelpers(
                     game,
                     event
                 ).length > 0
-
         );
 
 
@@ -4757,20 +4410,17 @@ function chooseSmartEvent(
 
 
     if (
-
-        matching.length > 0 &&
+        matching.length >
+            0 &&
         Math.random() <
-        0.85
-
+            0.85
     ) {
-
         chosen =
             randomItem(
                 matching
             );
 
     } else {
-
         chosen =
             randomItem(
                 pool
@@ -4794,26 +4444,18 @@ function chooseSmartEvent(
 async function maybeRunBunkerEvent(
     game
 ) {
-
-    // Zawód jest ujawniany w rundzie 2.
-    // Dlatego eventy zaczynamy od tego momentu.
-
     if (
         game.currentRound <
         1
     ) {
-
         return;
     }
 
-
-    // 70% szansy na wydarzenie
 
     if (
         Math.random() >
         0.70
     ) {
-
         return;
     }
 
@@ -4833,17 +4475,12 @@ async function maybeRunBunkerEvent(
 
     const successChance =
         helpers.length > 0
-
             ? Math.min(
-
                 0.96,
-
                 0.78 +
                 helpers.length *
                 0.06
-
             )
-
             : 0.25;
 
 
@@ -4854,9 +4491,7 @@ async function maybeRunBunkerEvent(
 
     const impact =
         success
-
             ? event.successImpact
-
             : event.failureImpact;
 
 
@@ -4866,37 +4501,27 @@ async function maybeRunBunkerEvent(
     );
 
 
-    // Profesja może zostać ujawniona.
-    // Dodatkowej informacji NIE zdradzamy przed rundą 9.
-
     const visibleHelpers =
         helpers.filter(
-
             helper =>
                 helper.source ===
                     'profession' ||
-
                 (
                     helper.source ===
                         'information' &&
-
                     game.currentRound >=
                         8
                 )
-
         );
 
 
     const hiddenInfoHelp =
         helpers.some(
-
             helper =>
                 helper.source ===
                     'information' &&
-
                 game.currentRound <
                     8
-
         );
 
 
@@ -4908,7 +4533,6 @@ async function maybeRunBunkerEvent(
         visibleHelpers.length >
         0
     ) {
-
         helperText =
             visibleHelpers
 
@@ -4918,15 +4542,8 @@ async function maybeRunBunkerEvent(
                 )
 
                 .map(
-
                     helper =>
-
-                        `• **${helper.player.character.name} ` +
-
-                        `${helper.player.character.surname}** — ` +
-
-                        `${helper.text}`
-
+                        `• **${helper.player.character.name} ${helper.player.character.surname}** — ${helper.text}`
                 )
 
                 .join(
@@ -4936,7 +4553,6 @@ async function maybeRunBunkerEvent(
     } else if (
         hiddenInfoHelp
     ) {
-
         helperText =
             '🔒 Ktoś w grupie wykorzystał jeszcze nieujawnioną wiedzę lub umiejętność.';
     }
@@ -4959,21 +4575,16 @@ async function maybeRunBunkerEvent(
 
     const channel =
         await client.channels.fetch(
-
             game.channelId
-
         ).catch(
-
             () =>
                 null
-
         );
 
 
     if (
         channel
     ) {
-
         await channel.send({
 
             embeds: [
@@ -5022,14 +4633,529 @@ async function maybeRunBunkerEvent(
                     )
 
                     .setFooter({
-
                         text:
                             'Profesje i dodatkowe umiejętności naprawdę wpływają na szanse grupy.'
-
                     })
             ]
         });
     }
+}
+
+
+// ======================================================
+// SZANSA PRZETRWANIA
+// ======================================================
+
+function calculateSurvivalChance(
+    game
+) {
+    let chance =
+        35;
+
+
+    const positives =
+        [];
+
+
+    const negatives =
+        [];
+
+
+    const players =
+        game.players;
+
+
+    const bunker =
+        game.bunker;
+
+
+    const allSkills =
+        new Set();
+
+
+    for (
+        const player
+        of players
+    ) {
+        const professionSkills =
+            extractSkills(
+                player.character.profession
+            );
+
+
+        const informationSkills =
+            extractSkills(
+                player.character.information
+            );
+
+
+        for (
+            const skill
+            of professionSkills
+        ) {
+            allSkills.add(
+                skill
+            );
+        }
+
+
+        for (
+            const skill
+            of informationSkills
+        ) {
+            allSkills.add(
+                skill
+            );
+        }
+    }
+
+
+    // MEDYCYNA
+
+    if (
+        allSkills.has(
+            'medical'
+        )
+    ) {
+        chance +=
+            10;
+
+        positives.push(
+            'Grupa posiada wiedzę medyczną'
+        );
+
+    } else {
+        chance -=
+            10;
+
+        negatives.push(
+            'Brak osoby z wiedzą medyczną'
+        );
+    }
+
+
+    // TECHNIKA
+
+    if (
+        allSkills.has(
+            'mechanical'
+        ) ||
+        allSkills.has(
+            'engineering'
+        )
+    ) {
+        chance +=
+            9;
+
+        positives.push(
+            'Grupa potrafi naprawiać urządzenia i instalacje'
+        );
+
+    } else {
+        chance -=
+            8;
+
+        negatives.push(
+            'Brak specjalisty technicznego'
+        );
+    }
+
+
+    // ELEKTRYKA
+
+    if (
+        allSkills.has(
+            'electrical'
+        )
+    ) {
+        chance +=
+            6;
+
+        positives.push(
+            'Ktoś zna się na elektryce'
+        );
+    }
+
+
+    // ROLNICTWO
+
+    if (
+        allSkills.has(
+            'farming'
+        )
+    ) {
+        chance +=
+            8;
+
+        positives.push(
+            'Grupa potrafi produkować żywność'
+        );
+
+    } else {
+        chance -=
+            5;
+
+        negatives.push(
+            'Brak doświadczenia w uprawie żywności'
+        );
+    }
+
+
+    // SURVIVAL
+
+    if (
+        allSkills.has(
+            'survival'
+        )
+    ) {
+        chance +=
+            6;
+
+        positives.push(
+            'Grupa posiada doświadczenie survivalowe'
+        );
+    }
+
+
+    // WODA
+
+    if (
+        allSkills.has(
+            'water'
+        )
+    ) {
+        chance +=
+            5;
+
+        positives.push(
+            'Ktoś potrafi pracować z instalacją wodną'
+        );
+    }
+
+
+    // ENERGIA
+
+    if (
+        bunker.energy >=
+        75
+    ) {
+        chance +=
+            6;
+
+        positives.push(
+            `Wysoki poziom energii (${bunker.energy}%)`
+        );
+
+    } else if (
+        bunker.energy <
+        30
+    ) {
+        chance -=
+            10;
+
+        negatives.push(
+            `Krytycznie niski poziom energii (${bunker.energy}%)`
+        );
+    }
+
+
+    // WODA
+
+    if (
+        bunker.waterReserve >=
+        75
+    ) {
+        chance +=
+            6;
+
+        positives.push(
+            `Duży zapas wody (${bunker.waterReserve}%)`
+        );
+
+    } else if (
+        bunker.waterReserve <
+        30
+    ) {
+        chance -=
+            12;
+
+        negatives.push(
+            `Krytycznie niski zapas wody (${bunker.waterReserve}%)`
+        );
+    }
+
+
+    // FILTRY
+
+    if (
+        bunker.filters >=
+        75
+    ) {
+        chance +=
+            5;
+
+        positives.push(
+            `Filtry są w dobrym stanie (${bunker.filters}%)`
+        );
+
+    } else if (
+        bunker.filters <
+        30
+    ) {
+        chance -=
+            12;
+
+        negatives.push(
+            `Filtry są w bardzo złym stanie (${bunker.filters}%)`
+        );
+    }
+
+
+    // KONSTRUKCJA
+
+    if (
+        bunker.integrity >=
+        80
+    ) {
+        chance +=
+            5;
+
+        positives.push(
+            `Bunkier jest w dobrym stanie (${bunker.integrity}%)`
+        );
+
+    } else if (
+        bunker.integrity <
+        40
+    ) {
+        chance -=
+            12;
+
+        negatives.push(
+            `Konstrukcja bunkra jest poważnie uszkodzona (${bunker.integrity}%)`
+        );
+    }
+
+
+    // LEKI
+
+    if (
+        bunker.medicine >=
+        70
+    ) {
+        chance +=
+            4;
+
+        positives.push(
+            `Duży zapas leków (${bunker.medicine}%)`
+        );
+
+    } else if (
+        bunker.medicine <
+        25
+    ) {
+        chance -=
+            7;
+
+        negatives.push(
+            `Bardzo mały zapas leków (${bunker.medicine}%)`
+        );
+    }
+
+
+    // ŻYWNOŚĆ
+
+    if (
+        bunker.foodMonths >=
+        12
+    ) {
+        chance +=
+            8;
+
+        positives.push(
+            `Żywności wystarczy na około ${bunker.foodMonths} miesięcy`
+        );
+
+    } else if (
+        bunker.foodMonths <=
+        4
+    ) {
+        chance -=
+            12;
+
+        negatives.push(
+            `Żywności zostało tylko na około ${bunker.foodMonths} miesiące`
+        );
+    }
+
+
+    // ZDROWIE
+
+    const riskyWords = [
+        'cukrzyca',
+        'astma',
+        'rozrusznik',
+        'brak jednej nerki',
+        'osłabiona odporność',
+        'niska wydolność płuc',
+        'wymaga codziennych leków',
+        'otyłość',
+        'arytmia'
+    ];
+
+
+    let healthy =
+        0;
+
+
+    let riskyHealth =
+        0;
+
+
+    for (
+        const player
+        of players
+    ) {
+        const playerHealth =
+            player.character.health.toLowerCase();
+
+
+        if (
+            playerHealth.includes(
+                'brak problemów zdrowotnych'
+            ) ||
+            playerHealth.includes(
+                'bardzo dobra kondycja'
+            )
+        ) {
+            healthy++;
+        }
+
+
+        if (
+            riskyWords.some(
+                word =>
+                    playerHealth.includes(
+                        word
+                    )
+            )
+        ) {
+            riskyHealth++;
+        }
+    }
+
+
+    if (
+        players.length >
+            0 &&
+        healthy >=
+            Math.ceil(
+                players.length /
+                2
+            )
+    ) {
+        chance +=
+            5;
+
+        positives.push(
+            'Większość grupy jest w dobrym stanie zdrowia'
+        );
+    }
+
+
+    if (
+        riskyHealth >=
+        2
+    ) {
+        chance -=
+            riskyHealth *
+            3;
+
+        negatives.push(
+            `${riskyHealth} osoby mają problemy zdrowotne wymagające uwagi`
+        );
+    }
+
+
+    // SPRAWNOŚĆ
+
+    const fitPlayers =
+        players.filter(
+            player =>
+                player.character.fitness ===
+                'wysoka'
+        ).length;
+
+
+    if (
+        fitPlayers >=
+        2
+    ) {
+        chance +=
+            4;
+
+        positives.push(
+            `${fitPlayers} osoby mają wysoką sprawność fizyczną`
+        );
+    }
+
+
+    // RÓŻNORODNOŚĆ
+
+    if (
+        allSkills.size >=
+        7
+    ) {
+        chance +=
+            6;
+
+        positives.push(
+            'Grupa posiada bardzo zróżnicowany zestaw umiejętności'
+        );
+
+    } else if (
+        allSkills.size <=
+        2
+    ) {
+        chance -=
+            6;
+
+        negatives.push(
+            'Grupa posiada niewiele różnych praktycznych umiejętności'
+        );
+    }
+
+
+    // IDEALNE ZAPEŁNIENIE
+
+    if (
+        players.length ===
+        BUNKER_CAPACITY
+    ) {
+        chance +=
+            5;
+
+        positives.push(
+            `Bunkier jest wykorzystany zgodnie z pojemnością: ${BUNKER_CAPACITY} osoby`
+        );
+    }
+
+
+    chance =
+        Math.round(
+            clamp(
+                chance,
+                1,
+                99
+            )
+        );
+
+
+    return {
+        chance,
+        positives,
+        negatives
+    };
 }
 
 
@@ -5041,7 +5167,6 @@ function getRoundValue(
     player,
     roundIndex
 ) {
-
     const c =
         player.character;
 
@@ -5049,36 +5174,24 @@ function getRoundValue(
     switch (
         roundIndex
     ) {
-
         case 0:
 
             return (
-
                 `${c.name} ${c.surname}\n` +
-
                 `${c.age} lat\n` +
-
                 `${c.gender}\n` +
-
                 `${c.height} cm\n` +
-
                 `${c.weight} kg\n` +
-
                 `${c.bodyType}\n` +
-
                 `Sprawność: ${c.fitness}`
-
             );
 
 
         case 1:
 
             return (
-
                 `${c.profession}\n` +
-
                 `Doświadczenie: ${experienceText(c.experience)}`
-
             );
 
 
@@ -5136,7 +5249,6 @@ function roundedRect(
     height,
     radius
 ) {
-
     ctx.beginPath();
 
     ctx.moveTo(
@@ -5201,7 +5313,6 @@ function drawNoise(
     width,
     height
 ) {
-
     ctx.save();
 
     ctx.globalAlpha =
@@ -5213,13 +5324,10 @@ function drawNoise(
         i < 1300;
         i++
     ) {
-
         ctx.fillStyle =
             Math.random() >
             0.5
-
                 ? '#000000'
-
                 : '#FFFFFF';
 
 
@@ -5229,15 +5337,11 @@ function drawNoise(
 
 
         ctx.fillRect(
-
             Math.random() *
             width,
-
             Math.random() *
             height,
-
             size,
-
             size
         );
     }
@@ -5252,7 +5356,6 @@ function wrapLines(
     text,
     maxWidth
 ) {
-
     const words =
         String(text)
             .split(
@@ -5260,7 +5363,8 @@ function wrapLines(
             );
 
 
-    const lines = [];
+    const lines =
+        [];
 
 
     let current =
@@ -5271,26 +5375,19 @@ function wrapLines(
         const word
         of words
     ) {
-
         const test =
             current
-
                 ? `${current} ${word}`
-
                 : word;
 
 
         if (
-
             ctx.measureText(
                 test
             ).width >
                 maxWidth &&
-
             current
-
         ) {
-
             lines.push(
                 current
             );
@@ -5299,7 +5396,6 @@ function wrapLines(
                 word;
 
         } else {
-
             current =
                 test;
         }
@@ -5309,7 +5405,6 @@ function wrapLines(
     if (
         current
     ) {
-
         lines.push(
             current
         );
@@ -5329,7 +5424,6 @@ function drawWrappedCentered(
     lineHeight,
     maxLines = 6
 ) {
-
     const lines =
         wrapLines(
             ctx,
@@ -5343,7 +5437,6 @@ function drawWrappedCentered(
 
     let y =
         centerY -
-
         (
             (
                 lines.length -
@@ -5358,7 +5451,6 @@ function drawWrappedCentered(
         const line
         of lines
     ) {
-
         ctx.fillText(
             line,
             x,
@@ -5380,7 +5472,6 @@ function drawWrappedLeft(
     lineHeight,
     maxLines = 100
 ) {
-
     const lines =
         wrapLines(
             ctx,
@@ -5400,7 +5491,6 @@ function drawWrappedLeft(
         const line
         of lines
     ) {
-
         ctx.fillText(
             line,
             x,
@@ -5425,9 +5515,9 @@ function createRoundCard(
     player,
     roundIndex
 ) {
-
     const width =
         720;
+
 
     const height =
         1020;
@@ -5452,10 +5542,9 @@ function createRoundCard(
         ];
 
 
-    // TŁO
-
     ctx.fillStyle =
         '#171715';
+
 
     ctx.fillRect(
         0,
@@ -5465,91 +5554,70 @@ function createRoundCard(
     );
 
 
-    // KARTA
-
     ctx.fillStyle =
         theme.main;
 
 
     roundedRect(
-
         ctx,
-
         16,
         16,
-
         width - 32,
-
         height - 32,
-
         25
-
     );
 
 
     ctx.fill();
 
 
-    // RAMKA
-
     ctx.strokeStyle =
         '#151513';
+
 
     ctx.lineWidth =
         8;
 
 
     ctx.strokeRect(
-
         35,
         35,
-
         width - 70,
-
         height - 70
-
     );
 
 
     ctx.strokeStyle =
         'rgba(255,255,255,0.22)';
 
+
     ctx.lineWidth =
         2;
 
 
     ctx.strokeRect(
-
         49,
         49,
-
         width - 98,
-
         height - 98
-
     );
 
-
-    // GÓRNA BELKA
 
     ctx.fillStyle =
         '#181816';
 
 
     ctx.fillRect(
-
         49,
         49,
-
         width - 98,
-
         118
-
     );
 
 
     ctx.textAlign =
         'center';
+
 
     ctx.textBaseline =
         'middle';
@@ -5564,19 +5632,13 @@ function createRoundCard(
 
 
     ctx.fillText(
-
         rounds[
             roundIndex
         ].toUpperCase(),
-
         width / 2,
-
         108
-
     );
 
-
-    // RUNDA
 
     ctx.fillStyle =
         '#181816';
@@ -5587,35 +5649,23 @@ function createRoundCard(
 
 
     ctx.fillText(
-
         `RUNDA ${roundIndex + 1}`,
-
         width / 2,
-
         208
-
     );
 
-
-    // ŚRODEK
 
     ctx.fillStyle =
         theme.light;
 
 
     roundedRect(
-
         ctx,
-
         78,
         250,
-
         width - 156,
-
         470,
-
         8
-
     );
 
 
@@ -5625,19 +5675,16 @@ function createRoundCard(
     ctx.strokeStyle =
         'rgba(20,20,20,0.7)';
 
+
     ctx.lineWidth =
         3;
 
 
     ctx.strokeRect(
-
         93,
         265,
-
         width - 186,
-
         440
-
     );
 
 
@@ -5655,39 +5702,27 @@ function createRoundCard(
     ctx.fillStyle =
         '#181816';
 
+
     ctx.textAlign =
         'center';
 
-
-    // ==================================================
-    // RUNDA 1
-    // ==================================================
 
     if (
         roundIndex ===
         0
     ) {
-
         ctx.font =
             'bold 44px Arial';
 
 
         drawWrappedCentered(
-
             ctx,
-
             `${c.name} ${c.surname}`,
-
             width / 2,
-
             330,
-
             470,
-
             48,
-
             2
-
         );
 
 
@@ -5696,24 +5731,16 @@ function createRoundCard(
 
 
         ctx.fillText(
-
             `${c.age} LAT • ${c.gender.toUpperCase()}`,
-
             width / 2,
-
             415
-
         );
 
 
         ctx.fillText(
-
             `${c.height} CM • ${c.weight} KG`,
-
             width / 2,
-
             475
-
         );
 
 
@@ -5722,21 +5749,13 @@ function createRoundCard(
 
 
         drawWrappedCentered(
-
             ctx,
-
             c.bodyType.toUpperCase(),
-
             width / 2,
-
             545,
-
             450,
-
             34,
-
             2
-
         );
 
 
@@ -5745,51 +5764,30 @@ function createRoundCard(
 
 
         ctx.fillText(
-
             `SPRAWNOŚĆ: ${c.fitness.toUpperCase()}`,
-
             width / 2,
-
             625
-
         );
 
-    }
-
-    // ==================================================
-    // ZAWÓD
-    // ==================================================
-
-    else if (
+    } else if (
         roundIndex ===
         1
     ) {
-
         ctx.font =
             c.profession.length >
             35
-
                 ? 'bold 32px Arial'
-
                 : 'bold 43px Arial';
 
 
         drawWrappedCentered(
-
             ctx,
-
             c.profession.toUpperCase(),
-
             width / 2,
-
             430,
-
             455,
-
             48,
-
             4
-
         );
 
 
@@ -5798,36 +5796,20 @@ function createRoundCard(
 
 
         drawWrappedCentered(
-
             ctx,
-
             `DOŚWIADCZENIE: ${experienceText(c.experience).toUpperCase()}`,
-
             width / 2,
-
             585,
-
             455,
-
             36,
-
             2
-
         );
 
-    }
-
-    // ==================================================
-    // RESZTA
-    // ==================================================
-
-    else {
-
+    } else {
         if (
             value.length >
             100
         ) {
-
             ctx.font =
                 'bold 26px Arial';
 
@@ -5835,7 +5817,6 @@ function createRoundCard(
             value.length >
             80
         ) {
-
             ctx.font =
                 'bold 29px Arial';
 
@@ -5843,7 +5824,6 @@ function createRoundCard(
             value.length >
             60
         ) {
-
             ctx.font =
                 'bold 32px Arial';
 
@@ -5851,7 +5831,6 @@ function createRoundCard(
             value.length >
             45
         ) {
-
             ctx.font =
                 'bold 36px Arial';
 
@@ -5859,7 +5838,6 @@ function createRoundCard(
             value.length >
             30
         ) {
-
             ctx.font =
                 'bold 41px Arial';
 
@@ -5867,52 +5845,36 @@ function createRoundCard(
             value.length >
             18
         ) {
-
             ctx.font =
                 'bold 47px Arial';
 
         } else {
-
             ctx.font =
                 'bold 55px Arial';
         }
 
 
         drawWrappedCentered(
-
             ctx,
-
             value.toUpperCase(),
-
             width / 2,
-
             485,
-
             465,
-
             50,
-
             8
-
         );
     }
 
-
-    // DOLNA BELKA
 
     ctx.fillStyle =
         '#181816';
 
 
     ctx.fillRect(
-
         49,
         760,
-
         width - 98,
-
         170
-
     );
 
 
@@ -5925,13 +5887,9 @@ function createRoundCard(
 
 
     ctx.fillText(
-
         `${c.name} ${c.surname}`,
-
         width / 2,
-
         805
-
     );
 
 
@@ -5944,13 +5902,9 @@ function createRoundCard(
 
 
     ctx.fillText(
-
         `${c.age} lat • ${c.gender}`,
-
         width / 2,
-
         850
-
     );
 
 
@@ -5963,13 +5917,9 @@ function createRoundCard(
 
 
     ctx.fillText(
-
         'KARTA PRYWATNA • NIE POKAZUJ INNYM',
-
         width / 2,
-
         895
-
     );
 
 
@@ -5993,12 +5943,12 @@ function createRoundCard(
 function createFinalReport(
     game
 ) {
-
     const width =
         1200;
 
+
     const height =
-        1700;
+        1900;
 
 
     const canvas =
@@ -6011,6 +5961,12 @@ function createFinalReport(
     const ctx =
         canvas.getContext(
             '2d'
+        );
+
+
+    const survival =
+        calculateSurvivalChance(
+            game
         );
 
 
@@ -6031,18 +5987,12 @@ function createFinalReport(
 
 
     roundedRect(
-
         ctx,
-
         40,
         40,
-
         width - 80,
-
         height - 80,
-
         30
-
     );
 
 
@@ -6052,19 +6002,16 @@ function createFinalReport(
     ctx.strokeStyle =
         '#151513';
 
+
     ctx.lineWidth =
         10;
 
 
     ctx.strokeRect(
-
         65,
         65,
-
         width - 130,
-
         height - 130
-
     );
 
 
@@ -6073,14 +6020,10 @@ function createFinalReport(
 
 
     ctx.fillRect(
-
         80,
         80,
-
         width - 160,
-
         160
-
     );
 
 
@@ -6097,13 +6040,9 @@ function createFinalReport(
 
 
     ctx.fillText(
-
         'BUNKIER — RAPORT KOŃCOWY',
-
         width / 2,
-
         145
-
     );
 
 
@@ -6116,15 +6055,10 @@ function createFinalReport(
 
 
     ctx.fillText(
-
-        game.story
-            ?.title ||
+        game.story?.title ||
         'KONIEC GRY',
-
         width / 2,
-
         205
-
     );
 
 
@@ -6140,10 +6074,8 @@ function createFinalReport(
         300;
 
 
-    // OCALENI
-
     ctx.font =
-        'bold 34px Arial';
+        'bold 38px Arial';
 
 
     ctx.fillText(
@@ -6154,50 +6086,35 @@ function createFinalReport(
 
 
     y +=
-        50;
+        55;
 
 
     ctx.font =
-        '27px Arial';
+        '28px Arial';
 
 
     for (
         const player
         of game.players
     ) {
-
         const c =
             player.character;
 
 
         const line =
-
-            `• ${c.name} ${c.surname} — ` +
-
-            `${c.age} lat — ` +
-
-            `${c.profession} ` +
-
-            `(${experienceText(c.experience)} doświadczenia)`;
+            `• ${c.name} ${c.surname} — ${c.age} lat — ` +
+            `${c.profession} (${experienceText(c.experience)} doświadczenia)`;
 
 
         y =
             drawWrappedLeft(
-
                 ctx,
-
                 line,
-
                 130,
-
                 y,
-
                 940,
-
-                34,
-
+                36,
                 3
-
             ) + 12;
     }
 
@@ -6206,7 +6123,114 @@ function createFinalReport(
         20;
 
 
-    // WYRZUCENI
+    ctx.font =
+        'bold 44px Arial';
+
+
+    ctx.fillText(
+        `SZANSA PRZETRWANIA: ${survival.chance}%`,
+        110,
+        y
+    );
+
+
+    y +=
+        65;
+
+
+    ctx.font =
+        'bold 29px Arial';
+
+
+    ctx.fillText(
+        'MOCNE STRONY',
+        110,
+        y
+    );
+
+
+    y +=
+        42;
+
+
+    ctx.font =
+        '23px Arial';
+
+
+    for (
+        const item
+        of survival.positives.slice(
+            0,
+            5
+        )
+    ) {
+        y =
+            drawWrappedLeft(
+                ctx,
+                `✓ ${item}`,
+                130,
+                y,
+                930,
+                30,
+                2
+            ) + 4;
+    }
+
+
+    y +=
+        16;
+
+
+    ctx.font =
+        'bold 29px Arial';
+
+
+    ctx.fillText(
+        'SŁABE STRONY',
+        110,
+        y
+    );
+
+
+    y +=
+        42;
+
+
+    ctx.font =
+        '23px Arial';
+
+
+    const weak =
+        survival.negatives.length
+            ? survival.negatives
+            : [
+                'Brak poważnych słabych punktów'
+            ];
+
+
+    for (
+        const item
+        of weak.slice(
+            0,
+            5
+        )
+    ) {
+        y =
+            drawWrappedLeft(
+                ctx,
+                `• ${item}`,
+                130,
+                y,
+                930,
+                30,
+                2
+            ) + 4;
+    }
+
+
+    y +=
+        20;
+
 
     ctx.font =
         'bold 34px Arial';
@@ -6224,21 +6248,16 @@ function createFinalReport(
 
 
     ctx.font =
-        '26px Arial';
+        '25px Arial';
 
 
     if (
         !game.eliminated.length
     ) {
-
         ctx.fillText(
-
             '• Brak',
-
             130,
-
             y
-
         );
 
 
@@ -6246,45 +6265,39 @@ function createFinalReport(
             40;
 
     } else {
-
         for (
             const record
             of game.eliminated
         ) {
-
             const player =
                 record.player;
 
 
             const line =
-
                 `• ${player.character.name} ` +
-
                 `${player.character.surname} — ` +
-
                 `runda ${record.round} ` +
-
                 `(${record.roundName})`;
 
 
             y =
                 drawWrappedLeft(
-
                     ctx,
-
                     line,
-
                     130,
-
                     y,
-
                     940,
-
-                    32,
-
+                    31,
                     2
+                ) + 7;
 
-                ) + 8;
+
+            if (
+                y >
+                1450
+            ) {
+                break;
+            }
         }
     }
 
@@ -6292,8 +6305,6 @@ function createFinalReport(
     y +=
         20;
 
-
-    // BUNKIER
 
     ctx.font =
         'bold 34px Arial';
@@ -6311,10 +6322,12 @@ function createFinalReport(
 
 
     ctx.font =
-        '26px Arial';
+        '25px Arial';
 
 
     const bunkerLines = [
+
+        `Pojemność: ${game.bunker.capacity} osoby`,
 
         `Żywność: ${game.bunker.foodMonths} mies.`,
 
@@ -6334,109 +6347,15 @@ function createFinalReport(
         const line
         of bunkerLines
     ) {
-
         ctx.fillText(
-
             `• ${line}`,
-
             130,
-
             y
-
         );
 
 
         y +=
-            34;
-    }
-
-
-    y +=
-        20;
-
-
-    // EVENTS
-
-    ctx.font =
-        'bold 34px Arial';
-
-
-    ctx.fillText(
-        'WYDARZENIA',
-        110,
-        y
-    );
-
-
-    y +=
-        50;
-
-
-    ctx.font =
-        '24px Arial';
-
-
-    if (
-        !game.eventHistory.length
-    ) {
-
-        ctx.fillText(
-
-            '• Brak większych wydarzeń.',
-
-            130,
-
-            y
-
-        );
-
-    } else {
-
-        for (
-            const event
-            of game.eventHistory.slice(
-                0,
-                10
-            )
-        ) {
-
-            const line =
-
-                `• Runda ${event.round} — ` +
-
-                `${event.title} — ` +
-
-                `${event.success ? 'opanowane' : 'niepowodzenie'}`;
-
-
-            y =
-                drawWrappedLeft(
-
-                    ctx,
-
-                    line,
-
-                    130,
-
-                    y,
-
-                    940,
-
-                    30,
-
-                    2
-
-                ) + 6;
-
-
-            if (
-                y >
-                1550
-            ) {
-
-                break;
-            }
-        }
+            33;
     }
 
 
@@ -6461,9 +6380,7 @@ async function sendRoundCard(
     player,
     roundIndex
 ) {
-
     try {
-
         const image =
             createRoundCard(
                 player,
@@ -6477,9 +6394,7 @@ async function sendRoundCard(
 
         const attachment =
             new AttachmentBuilder(
-
                 image,
-
                 {
                     name:
                         fileName
@@ -6495,19 +6410,13 @@ async function sendRoundCard(
                 )
 
                 .setDescription(
-
                     `🎲 **Runda ${roundIndex + 1} — ${rounds[roundIndex]}**\n\n` +
-
                     '🔒 Karta jest prywatna.\n' +
-
                     'Nie pokazuj jej innym graczom.'
-
                 )
 
                 .setImage(
-
                     `attachment://${fileName}`
-
                 );
 
 
@@ -6518,7 +6427,6 @@ async function sendRoundCard(
 
 
         await user.send({
-
             embeds: [
                 embed
             ],
@@ -6534,13 +6442,9 @@ async function sendRoundCard(
     } catch (
         error
     ) {
-
         console.error(
-
             `❌ Błąd DM ${player.username}:`,
-
             error.message
-
         );
 
 
@@ -6556,7 +6460,6 @@ async function sendRoundCard(
 async function sendRoundToAllPlayers(
     game
 ) {
-
     let success =
         0;
 
@@ -6565,30 +6468,20 @@ async function sendRoundToAllPlayers(
         const player
         of game.players
     ) {
-
         if (
-
             await sendRoundCard(
-
                 player,
-
                 game.currentRound
-
             )
-
         ) {
-
             success++;
         }
     }
 
 
     console.log(
-
         `📨 Runda ${game.currentRound + 1}: ` +
-
         `${success}/${game.players.length}`
-
     );
 
 
@@ -6603,7 +6496,6 @@ async function sendRoundToAllPlayers(
 function createStoryEmbed(
     game
 ) {
-
     const story =
         game.story;
 
@@ -6648,25 +6540,27 @@ function createStoryEmbed(
 
             {
                 name:
+                    '⚠️ NAJWAŻNIEJSZA ZASADA',
+
+                value:
+                    `Bunkier może utrzymać tylko **${BUNKER_CAPACITY} osoby**.\n\n` +
+                    `Gdy zostaną dokładnie **${BUNKER_CAPACITY} osoby**, gra się kończy.`
+            },
+
+            {
+                name:
                     '🎯 CEL',
 
                 value:
-
-                    'Każda kolejna runda ujawnia fragment postaci.\n\n' +
-
-                    'Po każdej rundzie odbędzie się głosowanie.\n\n' +
-
-                    'W bunkrze mogą wystąpić kryzysy. ' +
-
-                    'Profesje i umiejętności mieszkańców mogą pomóc grupie je przetrwać.'
+                    'Każda kolejna runda ujawnia fragment postaci. ' +
+                    'Po każdej rundzie odbędzie się głosowanie. ' +
+                    'Kryzysy mogą sprawić, że niektóre zawody i umiejętności okażą się bezcenne.'
             }
         )
 
         .setFooter({
-
             text:
-                'Nie wszystko na zewnątrz musi wyglądać tak, jak sobie wyobrażacie.'
-
+                'Na końcu bot obliczy szansę przetrwania finałowej dwójki.'
         });
 }
 
@@ -6679,7 +6573,6 @@ function createVotingRows(
     game,
     voterId
 ) {
-
     const buttons =
         [];
 
@@ -6688,12 +6581,10 @@ function createVotingRows(
         const player
         of game.players
     ) {
-
         if (
             player.id ===
             voterId
         ) {
-
             continue;
         }
 
@@ -6707,9 +6598,7 @@ function createVotingRows(
                 )
 
                 .setLabel(
-
                     `${player.character.name} ${player.character.surname}`
-
                         .slice(
                             0,
                             80
@@ -6754,19 +6643,14 @@ function createVotingRows(
         i < buttons.length;
         i += 5
     ) {
-
         rows.push(
 
             new ActionRowBuilder()
 
                 .addComponents(
-
                     buttons.slice(
-
                         i,
-
                         i + 5
-
                     )
                 )
         );
@@ -6784,7 +6668,6 @@ function createVotingRows(
 async function startVoting(
     game
 ) {
-
     const voting = {
 
         ballots:
@@ -6808,9 +6691,7 @@ async function startVoting(
         const player
         of game.players
     ) {
-
         try {
-
             const user =
                 await client.users.fetch(
                     player.id
@@ -6825,17 +6706,12 @@ async function startVoting(
                     )
 
                     .setDescription(
-
-                        `🎲 **Runda ${game.currentRound + 1} — ${rounds[game.currentRound]}**\n\n` +
-
+                        `👥 W bunkrze są **${game.players.length} osoby**, ` +
+                        `ale miejsce jest tylko dla **${BUNKER_CAPACITY}**.\n\n` +
                         'Kogo chcesz wyrzucić z bunkra?\n\n' +
-
                         '🔒 Twój głos jest prywatny.\n' +
-
                         '⚠️ Możesz zagłosować tylko raz.\n\n' +
-
                         '⏸️ Możesz również wybrać **Wstrzymuję się**.'
-
                     );
 
 
@@ -6860,13 +6736,9 @@ async function startVoting(
         } catch (
             error
         ) {
-
             console.error(
-
                 `❌ Głosowanie DM ${player.username}:`,
-
                 error.message
-
             );
         }
     }
@@ -6874,21 +6746,16 @@ async function startVoting(
 
     const channel =
         await client.channels.fetch(
-
             game.channelId
-
         ).catch(
-
             () =>
                 null
-
         );
 
 
     if (
         channel
     ) {
-
         await channel.send({
 
             embeds: [
@@ -6900,11 +6767,9 @@ async function startVoting(
                     )
 
                     .setDescription(
-
                         `📨 Głosowanie wysłano do ` +
-
-                        `**${voting.eligible.size}/${game.players.length}** graczy.`
-
+                        `**${voting.eligible.size}/${game.players.length}** graczy.\n\n` +
+                        `🏚️ Finalnie zostają tylko **${BUNKER_CAPACITY} osoby**.`
                     )
             ]
         });
@@ -6915,7 +6780,6 @@ async function startVoting(
         voting.eligible.size ===
         0
     ) {
-
         votes.delete(
             game.guildId
         );
@@ -6924,13 +6788,9 @@ async function startVoting(
         if (
             channel
         ) {
-
             await channel.send(
-
                 '⚠️ Nikt nie może otrzymać głosowania w DM. ' +
-
-                'Prowadzący może wymusić następną rundę.'
-
+                'Prowadzący może użyć przycisku awaryjnego.'
             );
         }
     }
@@ -6945,7 +6805,6 @@ async function finishVoting(
     game,
     voting
 ) {
-
     const playersBefore =
         [
             ...game.players
@@ -6960,17 +6819,13 @@ async function finishVoting(
         const targetId
         of voting.ballots.values()
     ) {
-
         results.set(
-
             targetId,
-
             (
                 results.get(
                     targetId
                 ) || 0
             ) + 1
-
         );
     }
 
@@ -6987,7 +6842,6 @@ async function finishVoting(
         const player
         of playersBefore
     ) {
-
         const count =
             results.get(
                 player.id
@@ -6998,7 +6852,6 @@ async function finishVoting(
             count >
             highestVotes
         ) {
-
             highestVotes =
                 count;
 
@@ -7008,14 +6861,11 @@ async function finishVoting(
             ];
 
         } else if (
-
             count ===
                 highestVotes &&
-
-            count > 0
-
+            count >
+                0
         ) {
-
             winners.push(
                 player.id
             );
@@ -7037,20 +6887,13 @@ async function finishVoting(
         const player
         of playersBefore
     ) {
-
         resultText +=
-
-            `👤 **${player.character.name} ` +
-
-            `${player.character.surname}** — ` +
-
+            `👤 **${player.character.name} ${player.character.surname}** — ` +
             `${results.get(player.id) || 0} głosów\n`;
-
     }
 
 
     resultText +=
-
         `\n⏸️ **Wstrzymanie się** — ${abstain} głosów`;
 
 
@@ -7062,48 +6905,35 @@ async function finishVoting(
         winners.length !==
         1
     ) {
-
         resultText +=
-
             '\n\n⚖️ **REMIS — nikt nie zostaje wyrzucony.**';
 
     } else if (
-
         abstain >=
         highestVotes
-
     ) {
-
         resultText +=
-
             '\n\n⏸️ **Grupa nie zdecydowała się nikogo wyrzucić.**';
 
     } else {
-
         const eliminatedId =
             winners[0];
 
 
         eliminated =
             game.players.find(
-
                 player =>
                     player.id ===
                     eliminatedId
-
             );
 
 
         if (
             eliminated
         ) {
-
             resultText +=
-
                 `\n\n❌ **${eliminated.character.name} ` +
-
                 `${eliminated.character.surname} ` +
-
                 `zostaje wyrzucony z bunkra.**`;
 
 
@@ -7117,19 +6947,20 @@ async function finishVoting(
                     1,
 
                 roundName:
-                    rounds[
-                        game.currentRound
-                    ]
+                    game.currentRound <
+                    rounds.length
+                        ? rounds[
+                            game.currentRound
+                        ]
+                        : 'Ostateczna selekcja'
             });
 
 
             game.players =
                 game.players.filter(
-
                     player =>
                         player.id !==
                         eliminatedId
-
                 );
         }
     }
@@ -7143,10 +6974,8 @@ async function finishVoting(
 
         recipients:
             playersBefore.map(
-
                 player =>
                     player.id
-
             )
     };
 }
@@ -7160,14 +6989,11 @@ async function sendVotingResult(
     userIds,
     resultText
 ) {
-
     for (
         const userId
         of userIds
     ) {
-
         try {
-
             const user =
                 await client.users.fetch(
                     userId
@@ -7193,11 +7019,8 @@ async function sendVotingResult(
         } catch (
             error
         ) {
-
             console.error(
-
                 `❌ Wynik DM: ${error.message}`
-
             );
         }
     }
@@ -7211,27 +7034,19 @@ async function sendVotingResult(
 function createLobbyEmbed(
     game
 ) {
-
     const playersText =
         game.players.length
-
             ? game.players
-
                 .map(
-
                     (
                         player,
                         index
                     ) =>
-
                         `${index + 1}. <@${player.id}>`
-
                 )
-
                 .join(
                     '\n'
                 )
-
             : 'Nikt jeszcze nie dołączył.';
 
 
@@ -7242,20 +7057,15 @@ function createLobbyEmbed(
         )
 
         .setDescription(
-
             'Witaj w grze **Bunkier**!\n\n' +
-
-            `👥 Gracze: **${game.players.length}/8**\n\n` +
-
+            `👥 Gracze: **${game.players.length}/${MAX_PLAYERS}**\n` +
+            `🏆 Finalnie mogą ocaleć tylko **${BUNKER_CAPACITY} osoby**.\n\n` +
             `**Uczestnicy:**\n${playersText}`
-
         )
 
         .setFooter({
-
             text:
                 'Dołącz do gry i poczekaj na prowadzącego.'
-
         });
 }
 
@@ -7267,28 +7077,28 @@ function createLobbyEmbed(
 function createGameEmbed(
     game
 ) {
-
     const playersText =
         game.players.length
-
             ? game.players
-
                 .map(
-
                     (
                         player,
                         index
                     ) =>
-
                         `${index + 1}. <@${player.id}>`
-
                 )
-
                 .join(
                     '\n'
                 )
-
             : 'Brak graczy';
+
+
+    const safeRoundIndex =
+        Math.min(
+            game.currentRound,
+            rounds.length -
+            1
+        );
 
 
     return new EmbedBuilder()
@@ -7298,42 +7108,30 @@ function createGameEmbed(
         )
 
         .setDescription(
-
             `📜 **${game.story?.title || 'Scenariusz'}**\n\n` +
-
-            `🎲 **Runda ${game.currentRound + 1} — ${rounds[game.currentRound]}**\n\n` +
-
-            `👥 **Pozostali w bunkrze: ${game.players.length}**\n\n` +
-
+            `🎲 **Runda ${safeRoundIndex + 1} — ${rounds[safeRoundIndex]}**\n\n` +
+            `👥 **Pozostali w bunkrze: ${game.players.length}**\n` +
+            `🏆 **Miejsca: ${BUNKER_CAPACITY}**\n\n` +
             playersText
-
         )
 
         .addFields(
-
             {
                 name:
                     '📊 Stan bunkra',
 
                 value:
-
                     `🍖 ${game.bunker.foodMonths} mies. • ` +
-
                     `💧 ${game.bunker.waterReserve}% • ` +
-
                     `⚡ ${game.bunker.energy}% • ` +
-
                     `🌬️ ${game.bunker.filters}% • ` +
-
                     `🧱 ${game.bunker.integrity}%`
             }
         )
 
         .setFooter({
-
             text:
-                'Po karcie może wydarzyć się kryzys, a następnie rozpocznie się głosowanie.'
-
+                'Gra kończy się, gdy w bunkrze pozostaną dokładnie 2 osoby.'
         });
 }
 
@@ -7343,7 +7141,6 @@ function createGameEmbed(
 // ======================================================
 
 function createLobbyButtons() {
-
     return new ActionRowBuilder()
 
         .addComponents(
@@ -7408,7 +7205,6 @@ function createLobbyButtons() {
 
 
 function createGameButtons() {
-
     return new ActionRowBuilder()
 
         .addComponents(
@@ -7460,17 +7256,29 @@ function createGameButtons() {
 async function finishGame(
     game
 ) {
+    if (
+        game.finishing
+    ) {
+        return;
+    }
+
+
+    game.finishing =
+        true;
+
 
     const channel =
         await client.channels.fetch(
-
             game.channelId
-
         ).catch(
-
             () =>
                 null
+        );
 
+
+    const survival =
+        calculateSurvivalChance(
+            game
         );
 
 
@@ -7479,7 +7287,6 @@ async function finishGame(
 
 
     try {
-
         const image =
             createFinalReport(
                 game
@@ -7488,9 +7295,7 @@ async function finishGame(
 
         attachment =
             new AttachmentBuilder(
-
                 image,
-
                 {
                     name:
                         'raport-koncowy.png'
@@ -7500,13 +7305,9 @@ async function finishGame(
     } catch (
         error
     ) {
-
         console.error(
-
             '❌ Błąd raportu końcowego:',
-
             error
-
         );
     }
 
@@ -7516,61 +7317,51 @@ async function finishGame(
 
     if (
         game.players.length ===
-        1
+        BUNKER_CAPACITY
     ) {
-
-        const winner =
-            game.players[0];
-
-
         text =
-
-            `🏆 **${winner.character.name} ` +
-
-            `${winner.character.surname}** ` +
-
-            'zostaje ostatnią osobą w bunkrze!';
-
-    } else if (
-
-        game.players.length >
-        1
-
-    ) {
-
-        text =
-
-            '🏁 **Koniec dostępnych rund.**\n\n' +
-
-            'W bunkrze pozostali:\n\n' +
-
+            `🏆 **BUNKIER ZAMKNIĘTY!**\n\n` +
+            `Zostały dokładnie **${BUNKER_CAPACITY} osoby**.\n\n` +
             game.players
 
                 .map(
-
                     player =>
-
-                        `• **${player.character.name} ` +
-
-                        `${player.character.surname}**`
-
+                        `✅ **${player.character.name} ` +
+                        `${player.character.surname}** — ` +
+                        `${player.character.profession}`
                 )
 
                 .join(
                     '\n'
-                );
+                ) +
 
-    } else {
+            `\n\n🧬 **Szansa przetrwania tej dwójki: ${survival.chance}%**`;
+
+    } else if (
+        game.players.length ===
+        1
+    ) {
+        const winner =
+            game.players[
+                0
+            ];
+
 
         text =
-            '☠️ **W bunkrze nie pozostał nikt.**';
+            `🏆 **${winner.character.name} ${winner.character.surname}** ` +
+            'pozostaje jedyną osobą w bunkrze.\n\n' +
+            `🧬 **Szansa przetrwania: ${survival.chance}%**`;
+
+    } else {
+        text =
+            '🏁 **Gra została zakończona przez prowadzącego.**\n\n' +
+            `🧬 **Szansa przetrwania pozostałej grupy: ${survival.chance}%**`;
     }
 
 
     if (
         channel
     ) {
-
         const embed =
             new EmbedBuilder()
 
@@ -7580,11 +7371,55 @@ async function finishGame(
 
                 .setDescription(
                     text
+                )
+
+                .addFields(
+
+                    {
+                        name:
+                            '✅ Mocne strony',
+
+                        value:
+                            survival.positives.length
+                                ? survival.positives
+                                    .slice(
+                                        0,
+                                        5
+                                    )
+                                    .map(
+                                        x =>
+                                            `• ${x}`
+                                    )
+                                    .join(
+                                        '\n'
+                                    )
+                                : 'Brak wyraźnych przewag.'
+                    },
+
+                    {
+                        name:
+                            '⚠️ Słabe strony',
+
+                        value:
+                            survival.negatives.length
+                                ? survival.negatives
+                                    .slice(
+                                        0,
+                                        5
+                                    )
+                                    .map(
+                                        x =>
+                                            `• ${x}`
+                                    )
+                                    .join(
+                                        '\n'
+                                    )
+                                : 'Brak poważnych słabych punktów.'
+                    }
                 );
 
 
         const payload = {
-
             embeds: [
                 embed
             ]
@@ -7594,7 +7429,6 @@ async function finishGame(
         if (
             attachment
         ) {
-
             embed.setImage(
                 'attachment://raport-koncowy.png'
             );
@@ -7630,12 +7464,10 @@ async function finishGame(
 async function startNextRound(
     game
 ) {
-
     if (
         game.players.length <=
-        1
+        BUNKER_CAPACITY
     ) {
-
         await finishGame(
             game
         );
@@ -7648,8 +7480,7 @@ async function startNextRound(
         game.currentRound >=
         rounds.length
     ) {
-
-        await finishGame(
+        await startFinalEliminationVoting(
             game
         );
 
@@ -7659,21 +7490,16 @@ async function startNextRound(
 
     const channel =
         await client.channels.fetch(
-
             game.channelId
-
         ).catch(
-
             () =>
                 null
-
         );
 
 
     if (
         channel
     ) {
-
         await channel.send({
 
             embeds: [
@@ -7690,9 +7516,7 @@ async function startNextRound(
 
 
     console.log(
-
         `🎲 Rozpoczynam rundę ${game.currentRound + 1}`
-
     );
 
 
@@ -7702,7 +7526,6 @@ async function startNextRound(
 
 
     await new Promise(
-
         resolve =>
             setTimeout(
                 resolve,
@@ -7717,7 +7540,6 @@ async function startNextRound(
 
 
     await new Promise(
-
         resolve =>
             setTimeout(
                 resolve,
@@ -7733,21 +7555,99 @@ async function startNextRound(
 
 
 // ======================================================
+// FINAŁOWE GŁOSOWANIA
+// ======================================================
+
+async function startFinalEliminationVoting(
+    game
+) {
+    if (
+        game.players.length <=
+        BUNKER_CAPACITY
+    ) {
+        await finishGame(
+            game
+        );
+
+        return;
+    }
+
+
+    const channel =
+        await client.channels.fetch(
+            game.channelId
+        ).catch(
+            () =>
+                null
+        );
+
+
+    if (
+        channel
+    ) {
+        await channel.send({
+
+            embeds: [
+
+                new EmbedBuilder()
+
+                    .setTitle(
+                        '🔥 OSTATECZNA SELEKCJA'
+                    )
+
+                    .setDescription(
+                        `Wszystkie charakterystyki zostały już ujawnione, ale w bunkrze nadal jest **${game.players.length} osób**.\n\n` +
+                        `Miejsca są tylko **${BUNKER_CAPACITY}**.\n\n` +
+                        'Rozpoczyna się dodatkowe głosowanie. Głosowania będą powtarzane aż zostanie finałowa dwójka.'
+                    )
+            ]
+        });
+    }
+
+
+    await startVoting(
+        game
+    );
+}
+
+
+// ======================================================
 // CONTINUE AFTER VOTE
 // ======================================================
 
 async function continueAfterVoting(
     game
 ) {
-
     if (
         game.players.length <=
-        1
+        BUNKER_CAPACITY
     ) {
-
         await finishGame(
             game
         );
+
+        return;
+    }
+
+
+    if (
+        game.currentRound >=
+        rounds.length -
+        1
+    ) {
+        await new Promise(
+            resolve =>
+                setTimeout(
+                    resolve,
+                    2200
+                )
+        );
+
+
+        await startFinalEliminationVoting(
+            game
+        );
+
 
         return;
     }
@@ -7756,21 +7656,7 @@ async function continueAfterVoting(
     game.currentRound++;
 
 
-    if (
-        game.currentRound >=
-        rounds.length
-    ) {
-
-        await finishGame(
-            game
-        );
-
-        return;
-    }
-
-
     await new Promise(
-
         resolve =>
             setTimeout(
                 resolve,
@@ -7802,10 +7688,8 @@ const commands = [
         )
 
 ].map(
-
     command =>
         command.toJSON()
-
 );
 
 
@@ -7825,24 +7709,17 @@ const rest =
 
 
 (async () => {
-
     try {
-
         console.log(
             '🔄 Rejestruję komendy...'
         );
 
 
         await rest.put(
-
             Routes.applicationGuildCommands(
-
                 process.env.CLIENT_ID,
-
                 process.env.GUILD_ID
-
             ),
-
             {
                 body:
                     commands
@@ -7857,16 +7734,11 @@ const rest =
     } catch (
         error
     ) {
-
         console.error(
-
             '❌ Błąd rejestracji:',
-
             error
-
         );
     }
-
 })();
 
 
@@ -7875,22 +7747,20 @@ const rest =
 // ======================================================
 
 client.once(
-
     'clientReady',
-
     () => {
-
         console.log(
-
             `✅ Bot uruchomiony jako ${client.user.tag}`
-
         );
 
 
         console.log(
+            `🏚️ Pojemność bunkra: ${BUNKER_CAPACITY}`
+        );
 
+
+        console.log(
             '📦 Baza:',
-
             {
                 maleNames:
                     maleNames.length,
@@ -7941,9 +7811,7 @@ client.once(
 // ======================================================
 
 client.on(
-
     'interactionCreate',
-
     async interaction => {
 
 
@@ -7954,18 +7822,15 @@ client.on(
         if (
             interaction.isChatInputCommand()
         ) {
-
             if (
                 interaction.commandName ===
                 'bunker'
             ) {
-
                 if (
                     games.has(
                         interaction.guildId
                     )
                 ) {
-
                     return interaction.reply({
 
                         content:
@@ -8007,33 +7872,29 @@ client.on(
                         new Set(),
 
                     eventHistory:
-                        []
+                        [],
+
+                    finishing:
+                        false
                 };
 
 
                 games.set(
-
                     interaction.guildId,
-
                     game
-
                 );
 
 
                 await interaction.reply({
 
                     embeds: [
-
                         createLobbyEmbed(
                             game
                         )
-
                     ],
 
                     components: [
-
                         createLobbyButtons()
-
                     ]
                 });
             }
@@ -8046,7 +7907,6 @@ client.on(
         if (
             !interaction.isButton()
         ) {
-
             return;
         }
 
@@ -8056,17 +7916,13 @@ client.on(
         // ==================================================
 
         if (
-
             interaction.customId.startsWith(
                 'bunker_vote_'
             )
-
         ) {
-
             if (
                 interaction.guildId
             ) {
-
                 return;
             }
 
@@ -8079,23 +7935,16 @@ client.on(
                 const currentGame
                 of games.values()
             ) {
-
                 if (
-
                     votes.has(
                         currentGame.guildId
                     ) &&
-
                     currentGame.players.some(
-
                         player =>
                             player.id ===
                             interaction.user.id
-
                     )
-
                 ) {
-
                     game =
                         currentGame;
 
@@ -8108,12 +7957,10 @@ client.on(
             if (
                 !game
             ) {
-
                 return interaction.reply({
 
                     content:
                         '❌ Nie bierzesz udziału w aktywnym głosowaniu.'
-
                 });
             }
 
@@ -8125,51 +7972,39 @@ client.on(
 
 
             if (
-
                 !voting ||
                 voting.closing
-
             ) {
-
                 return interaction.reply({
 
                     content:
                         '⌛ Głosowanie jest już podliczane lub zakończone.'
-
                 });
             }
 
 
             if (
-
                 !voting.eligible.has(
                     interaction.user.id
                 )
-
             ) {
-
                 return interaction.reply({
 
                     content:
                         '❌ Nie możesz głosować w tej rundzie.'
-
                 });
             }
 
 
             if (
-
                 voting.ballots.has(
                     interaction.user.id
                 )
-
             ) {
-
                 return interaction.reply({
 
                     content:
                         '⚠️ Twój głos został już oddany.'
-
                 });
             }
 
@@ -8178,24 +8013,17 @@ client.on(
 
 
             if (
-
                 interaction.customId ===
                 'bunker_vote_abstain'
-
             ) {
-
                 targetId =
                     'abstain';
 
             } else {
-
                 targetId =
                     interaction.customId.replace(
-
                         'bunker_vote_',
-
                         ''
-
                     );
             }
 
@@ -8204,62 +8032,48 @@ client.on(
                 targetId !==
                 'abstain'
             ) {
-
                 const target =
                     game.players.find(
-
                         player =>
                             player.id ===
                             targetId
-
                     );
 
 
                 if (
                     !target
                 ) {
-
                     return interaction.reply({
 
                         content:
                             '❌ Ten gracz nie znajduje się już w bunkrze.'
-
                     });
                 }
 
 
                 if (
-
                     targetId ===
                     interaction.user.id
-
                 ) {
-
                     return interaction.reply({
 
                         content:
                             '❌ Nie możesz głosować na siebie.'
-
                     });
                 }
             }
 
 
             voting.ballots.set(
-
                 interaction.user.id,
-
                 targetId
-
             );
 
 
             await interaction.update({
 
                 content:
-
                     '✅ **Twój głos został zapisany.**\n\n' +
-
                     `Oddano głosów: **${voting.ballots.size}/${voting.eligible.size}**`,
 
                 embeds:
@@ -8271,25 +8085,18 @@ client.on(
 
 
             if (
-
                 voting.ballots.size >=
                     voting.eligible.size &&
-
                 !voting.closing
-
             ) {
-
                 voting.closing =
                     true;
 
 
                 const result =
                     await finishVoting(
-
                         game,
-
                         voting
-
                     );
 
 
@@ -8299,31 +8106,23 @@ client.on(
 
 
                 await sendVotingResult(
-
                     result.recipients,
-
                     result.resultText
-
                 );
 
 
                 const channel =
                     await client.channels.fetch(
-
                         game.channelId
-
                     ).catch(
-
                         () =>
                             null
-
                     );
 
 
                 if (
                     channel
                 ) {
-
                     await channel.send({
 
                         embeds: [
@@ -8365,7 +8164,6 @@ client.on(
         if (
             !game
         ) {
-
             return interaction.reply({
 
                 content:
@@ -8382,16 +8180,12 @@ client.on(
         // ==================================================
 
         if (
-
             interaction.customId ===
             'bunker_join'
-
         ) {
-
             if (
                 game.started
             ) {
-
                 return interaction.reply({
 
                     content:
@@ -8404,17 +8198,12 @@ client.on(
 
 
             if (
-
                 game.players.some(
-
                     player =>
                         player.id ===
                         interaction.user.id
-
                 )
-
             ) {
-
                 return interaction.reply({
 
                     content:
@@ -8427,12 +8216,9 @@ client.on(
 
 
             if (
-
                 game.players.length >=
-                8
-
+                MAX_PLAYERS
             ) {
-
                 return interaction.reply({
 
                     content:
@@ -8457,17 +8243,13 @@ client.on(
             await interaction.update({
 
                 embeds: [
-
                     createLobbyEmbed(
                         game
                     )
-
                 ],
 
                 components: [
-
                     createLobbyButtons()
-
                 ]
             });
 
@@ -8481,16 +8263,12 @@ client.on(
         // ==================================================
 
         if (
-
             interaction.customId ===
             'bunker_leave'
-
         ) {
-
             if (
                 game.started
             ) {
-
                 return interaction.reply({
 
                     content:
@@ -8504,11 +8282,9 @@ client.on(
 
             const index =
                 game.players.findIndex(
-
                     player =>
                         player.id ===
                         interaction.user.id
-
                 );
 
 
@@ -8516,7 +8292,6 @@ client.on(
                 index ===
                 -1
             ) {
-
                 return interaction.reply({
 
                     content:
@@ -8537,17 +8312,13 @@ client.on(
             await interaction.update({
 
                 embeds: [
-
                     createLobbyEmbed(
                         game
                     )
-
                 ],
 
                 components: [
-
                     createLobbyButtons()
-
                 ]
             });
 
@@ -8561,19 +8332,13 @@ client.on(
         // ==================================================
 
         if (
-
             interaction.customId ===
             'bunker_start'
-
         ) {
-
             if (
-
                 interaction.user.id !==
                 process.env.OWNER_ID
-
             ) {
-
                 return interaction.reply({
 
                     content:
@@ -8588,7 +8353,6 @@ client.on(
             if (
                 game.started
             ) {
-
                 return interaction.reply({
 
                     content:
@@ -8601,16 +8365,13 @@ client.on(
 
 
             if (
-
                 game.players.length <
-                2
-
+                3
             ) {
-
                 return interaction.reply({
 
                     content:
-                        '❌ Potrzeba co najmniej 2 graczy.',
+                        '❌ Przy pojemności bunkra 2 osoby potrzeba co najmniej 3 graczy.',
 
                     ephemeral:
                         true
@@ -8638,61 +8399,47 @@ client.on(
 
 
             game.bunker =
-                generateBunker(
-                    game.players.length
-                );
+                generateBunker();
 
 
             await interaction.update({
 
                 embeds: [
-
                     createGameEmbed(
                         game
                     )
-
                 ],
 
                 components: [
-
                     createGameButtons()
-
                 ]
             });
 
 
             const channel =
                 await client.channels.fetch(
-
                     game.channelId
-
                 ).catch(
-
                     () =>
                         null
-
                 );
 
 
             if (
                 channel
             ) {
-
                 await channel.send({
 
                     embeds: [
-
                         createStoryEmbed(
                             game
                         )
-
                     ]
                 });
             }
 
 
             await new Promise(
-
                 resolve =>
                     setTimeout(
                         resolve,
@@ -8715,19 +8462,13 @@ client.on(
         // ==================================================
 
         if (
-
             interaction.customId ===
             'bunker_force_next'
-
         ) {
-
             if (
-
                 interaction.user.id !==
                 process.env.OWNER_ID
-
             ) {
-
                 return interaction.reply({
 
                     content:
@@ -8744,20 +8485,14 @@ client.on(
             );
 
 
-            game.currentRound++;
-
-
             if (
-
-                game.currentRound >=
-                rounds.length
-
+                game.players.length <=
+                BUNKER_CAPACITY
             ) {
-
                 await interaction.reply({
 
                     content:
-                        '🏁 Kończę grę.',
+                        '🏆 Została już finałowa dwójka.',
 
                     ephemeral:
                         true
@@ -8771,6 +8506,33 @@ client.on(
 
                 return;
             }
+
+
+            if (
+                game.currentRound >=
+                rounds.length -
+                1
+            ) {
+                await interaction.reply({
+
+                    content:
+                        '🔥 Wszystkie rundy odkryte — uruchamiam ostateczne głosowanie.',
+
+                    ephemeral:
+                        true
+                });
+
+
+                await startFinalEliminationVoting(
+                    game
+                );
+
+
+                return;
+            }
+
+
+            game.currentRound++;
 
 
             await interaction.reply({
@@ -8797,19 +8559,13 @@ client.on(
         // ==================================================
 
         if (
-
             interaction.customId ===
             'bunker_end'
-
         ) {
-
             if (
-
                 interaction.user.id !==
                 process.env.OWNER_ID
-
             ) {
-
                 return interaction.reply({
 
                     content:
@@ -8847,17 +8603,11 @@ client.on(
 // ======================================================
 
 client.on(
-
     'error',
-
     error => {
-
         console.error(
-
             '❌ Błąd Discord:',
-
             error
-
         );
     }
 );
